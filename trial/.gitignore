@@ -1,0 +1,5 @@
+/generated/
+/.wrangler/
+/site*/
+/.dev.vars*
+/.env*

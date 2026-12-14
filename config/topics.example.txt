@@ -1,0 +1,5 @@
+# Exact NIP-22 root (I). Replace this test entry before public deployment.
+topic https://journal.example/30ee7516-4a16-4e7c-bb21-8bdf9c8cff01/
+# Optional: register an HTTPS root plus any single lowercase UUID article path.
+# site https://journal.example/
+# site https://ethna.me/ipns/REPLACE_WITH_YOUR_IPNS/

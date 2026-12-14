@@ -1,0 +1,32 @@
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RELAY_PORT:-7777}:7777"
+    volumes:
+      - db:/app/strfry-db
+      - type: bind
+        source: ${RELAY_TOPICS:-./config/topics.txt}
+        target: /app/topics.txt
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --header='Accept: application/nostr+json' http://127.0.0.1:7777/ | grep -q 'Kinpage Comments'"]
+      interval: 20s
+      start_period: 5s
+      timeout: 4s
+      retries: 3
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  db:

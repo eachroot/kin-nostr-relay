@@ -1,0 +1,13 @@
+{
+  "name": "kin-nostr-relay",
+  "private": true,
+  "engines": {
+    "node": ">=22.4.0"
+  },
+  "scripts": {
+    "test": "node --test tools/probe.test.mjs"
+  },
+  "devDependencies": {
+    "@noble/curves": "2.5.0"
+  }
+}

@@ -1,0 +1,11 @@
+.local/
+node_modules/
+.env
+*.pem
+*.key
+*.jsonl
+*.mdb
+/config/topics.txt
+/evidence*.json
+/backups/
+*.exe

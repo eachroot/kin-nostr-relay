@@ -1,0 +1,7 @@
+**
+!go.mod
+!policy/
+!policy/*.go
+!deploy/
+!deploy/strfry.conf
+!deploy/start.sh
