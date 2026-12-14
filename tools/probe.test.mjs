@@ -80,6 +80,12 @@ test("two distinct signatures, live delivery, exact tags and read-only replay", 
   assert.equal(sockets.size, 0);
 });
 
+test("open relay probe uses a non-UUID negative control", async () => {
+  const { Socket, writes } = fixture();
+  await writeProbe(relay, topic, Socket, true);
+  assert.match(writes[3].tags[0][1], /\/not-an-article\/$/);
+});
+
 test("replay verifies before posting, orders parents, deduplicates and resumes", async () => {
   const [first, reply] = await writeProbe(relay, topic, fixture().Socket);
   const { saved, Socket } = fixture();

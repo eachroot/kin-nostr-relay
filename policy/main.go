@@ -25,12 +25,19 @@ var (
 )
 
 type registry struct {
-	topics map[string]bool
-	sites  map[string]bool
+	topics   map[string]bool
+	sites    map[string]bool
+	allSites bool
+}
+
+func validRoot(raw string) bool {
+	addr, err := url.Parse(raw)
+	return err == nil && strings.HasPrefix(raw, "https://") && addr.Hostname() != "" && addr.User == nil &&
+		!strings.ContainsAny(raw, "?#\\") && strings.HasSuffix(raw, "/") && addr.String() == raw
 }
 
 func loadRegistry(input io.Reader) (registry, error) {
-	r := registry{map[string]bool{}, map[string]bool{}}
+	r := registry{topics: map[string]bool{}, sites: map[string]bool{}}
 	lines := bufio.NewScanner(input)
 	for n := 1; lines.Scan(); n++ {
 		line := strings.TrimSpace(lines.Text())
@@ -42,9 +49,11 @@ func loadRegistry(input io.Reader) (registry, error) {
 			return r, fmt.Errorf("line %d: expected topic or site followed by one URL", n)
 		}
 		raw := fields[1]
-		addr, err := url.Parse(raw)
-		if err != nil || !strings.HasPrefix(raw, "https://") || addr.Hostname() == "" || addr.User != nil ||
-			strings.ContainsAny(raw, "?#\\") || !strings.HasSuffix(raw, "/") || addr.String() != raw {
+		if fields[0] == "site" && raw == "*" {
+			r.allSites = true
+			continue
+		}
+		if !validRoot(raw) {
 			return r, fmt.Errorf("line %d: expected canonical HTTPS URL ending in /", n)
 		}
 		size := len(raw)
@@ -63,7 +72,10 @@ func loadRegistry(input io.Reader) (registry, error) {
 	if err := lines.Err(); err != nil {
 		return r, err
 	}
-	if len(r.sites)+len(r.topics) == 0 {
+	if r.allSites && len(r.sites)+len(r.topics) != 0 {
+		return r, errors.New("site * must not be combined with an allowlist")
+	}
+	if !r.allSites && len(r.sites)+len(r.topics) == 0 {
 		return r, errors.New("no articles or sites registered")
 	}
 	return r, nil
@@ -74,7 +86,12 @@ func (r registry) allows(topic string) bool {
 		return true
 	}
 	pos := len(topic) - 37
-	return pos > 0 && r.sites[topic[:pos]] && article.MatchString(topic[pos:])
+	if pos <= 0 || len(topic) > maxIndexed || !article.MatchString(topic[pos:]) {
+		return false
+	}
+	root := topic[:pos]
+	// The signed identifier is opaque. Never fetch a reader-supplied URL.
+	return r.sites[root] || (r.allSites && validRoot(root))
 }
 
 type event struct {
