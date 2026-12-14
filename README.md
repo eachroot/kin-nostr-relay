@@ -12,7 +12,7 @@ Kinpage Sync       ── WSS ──┘                                  └─�
 
 ## Add comments to a static site
 
-Place this line after the article in your HTTPS page template. [Try the widget](https://comments.ethna.me/#guide) or [build it from source](https://github.com/puremixlab/kin-nostr-comments).
+Place this line after the article in your HTTPS page template. [Try the widget](https://comments.ethna.me/#guide) or [build it from source](https://github.com/eachroot/kin-nostr-comments).
 
 ```html
 <script src="https://comments.ethna.me/v1/comments.js" defer></script>

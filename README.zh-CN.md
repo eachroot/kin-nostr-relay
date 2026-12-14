@@ -12,7 +12,7 @@ Kinpage 同步 ── WSS ──┘                                  └── G
 
 ## 静态网站接入
 
-将下面这行代码放在 HTTPS 文章模板正文之后。可查看[在线示例](https://comments.ethna.me/#guide)和[独立组件源码](https://github.com/puremixlab/kin-nostr-comments)。
+将下面这行代码放在 HTTPS 文章模板正文之后。可查看[在线示例](https://comments.ethna.me/#guide)和[独立组件源码](https://github.com/eachroot/kin-nostr-comments)。
 
 ```html
 <script src="https://comments.ethna.me/v1/comments.js" defer></script>
