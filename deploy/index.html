@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf6">
+  <meta name="description" content="为博客、静态网站和内容平台接入基于 Nostr 的去中心化评论。读者用自己的密钥签名，网站可选择或自建评论中继。">
+  <title>去中心化评论系统 · Nostr 评论中继</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='4' width='23' height='16' rx='4' fill='%23213429'/%3E%3Crect x='9' y='12' width='22' height='16' rx='4' fill='%2353785e' stroke='%23fafaf6' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+    :root { --paper:#fafaf6; --ink:#172e27; --muted:#53655d; --green:#255c47; --line:#d8dfd6; --mono:ui-monospace,Consolas,monospace; }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif; }
+    header, main, footer { width:min(1140px,89%); margin:auto }
+    header, footer, nav, .brand, button, .status, .address, a { display:flex; align-items:center }
+    header, footer { justify-content:space-between; gap:16px }
+    header { padding:22px 0; border-bottom:1px solid var(--line) }
+    a, button { gap:6px; color:inherit; cursor:pointer; font:inherit; border:none; background:none; padding:0; text-decoration:none; min-height:40px }
+    a:hover, button:hover { color:var(--green); text-decoration:underline; text-underline-offset:5px }
+    :focus-visible { outline:3px solid #307254; outline-offset:5px; border-radius:4px }
+    svg { display:block; flex:none }
+    .brand { gap:9px; font-size:23px; letter-spacing:-.045em; font-weight:650 }
+    .brand svg { width:39px; margin-left:-5px }
+    nav { gap:30px; font-size:14px; font-weight:500 }
+    #lang { font-size:14px; min-width:36px; justify-content:center }
+    .hero { display:grid; grid-template-columns:49% 51%; align-items:center; padding:36px 0 40px; min-height:490px }
+    .intro { position:relative; z-index:1; padding:24px 0 }
+    .status { gap:10px; color:var(--green); font-size:14px; font-weight:600; font-variant-numeric:tabular-nums }
+    .status::before { content:""; width:8px; height:8px; background:#a3712b; border-radius:50%; box-shadow:0 0 0 5px #f4ecdd; margin:0 2px 0 5px }
+    [data-state="ok"]::before { background:#228350; box-shadow:0 0 0 5px #e0eee2 }
+    [data-state="fail"]::before { background:#aa4429; box-shadow:0 0 0 5px #f7e4dd }
+    #retry { width:40px; justify-content:center; margin-left:-8px; color:var(--muted) }
+    #retry:hover { color:var(--ink) }
+    #retry:disabled { opacity:.55; cursor:wait }
+    h1,h2,h3,p { margin:0 }
+    h1 { margin:14px 0 18px; font-size:clamp(42px,5.1vw,68px); letter-spacing:-.035em; word-spacing:.04em; line-height:1.16; font-weight:650 }
+    :lang(en) h1 { font-size:clamp(34px,3.8vw,50px); text-wrap:balance }
+    .lead { max-width:26em; font-size:18px; color:var(--muted); line-height:1.85; text-wrap:pretty }
+    .address { margin-top:32px; width:fit-content; max-width:100%; gap:14px; background:white; border:1px solid #cbd6cd; box-shadow:0 3px 6px #14352408; padding:7px 7px 7px 18px; border-radius:12px; color:var(--green) }
+    code { color:var(--ink); font:clamp(15px,1.4vw,18px)/1.5 var(--mono); user-select:all; overflow-wrap:anywhere }
+    .copy { background:var(--green); color:white; padding:0 18px; border-radius:7px; min-height:44px; font-size:15px; white-space:nowrap; flex:none; justify-content:center }
+    .copy:hover { background:var(--ink); text-decoration:none }
+    .feedback { position:absolute; margin-top:8px; font-size:14px; color:var(--green) }
+    .scene { width:111%; margin-left:-7%; aspect-ratio:640/444; pointer-events:none; overflow:visible }
+    #guide { border-top:1px solid var(--line); padding:36px 0 52px }
+    h2 { font-size:24px; letter-spacing:-.025em; font-weight:650 }
+    .hint, .notes { color:var(--muted); font-size:15px; line-height:1.8 }
+    .hint { margin-top:8px; text-wrap:pretty }
+    .snippet { margin-top:18px; justify-content:space-between; width:100% }
+    .snippet code { font-size:clamp(14px,1.25vw,16px); min-width:0; white-space:pre-wrap }
+    .extras { margin-top:40px }
+    details { border-top:1px solid var(--line) }
+    summary { cursor:pointer; display:flex; align-items:center; gap:10px; min-height:56px; padding:10px 0; font-weight:600; list-style:none }
+    summary::-webkit-details-marker { display:none }
+    summary::after { content:""; width:8px; height:8px; border-right:2px solid; border-bottom:2px solid; transform:rotate(45deg); margin:-4px 9px 0 auto }
+    details[open] > summary::after { transform:rotate(225deg); margin-top:5px }
+    summary:hover, .notes a, #reload { color:var(--green) }
+    .notes { margin:0 0 24px; max-width:60em }
+    .notes a { display:inline; text-decoration:underline; text-underline-offset:4px }
+    .notes code { font-size:.94em; user-select:text }
+    .notes pre { white-space:pre-wrap; background:#edf2eb; color:var(--ink); padding:14px 16px; border-radius:8px; font:14px/1.7 var(--mono) }
+    .notes pre code { user-select:all; font-size:inherit }
+    .notes p + p { margin-top:10px }
+    #reload { text-decoration:underline; text-underline-offset:4px }
+    #reload[hidden] { display:none }
+    footer { border-top:1px solid var(--line); padding:18px 0 24px; color:var(--muted); font-size:14px }
+    footer nav { gap:20px }
+    @media (max-width:1000px) {
+      .hero { grid-template-columns:54% 46%; min-height:410px }
+      .lead { font-size:16px }
+      .address { padding-left:12px; gap:10px }
+      .address > svg { display:none }
+      .scene { width:110%; margin-left:-6% }
+      .copy { padding:0 12px }
+    }
+    @media (max-width:800px) {
+      header,main,footer { width:min(90%,580px) }
+      header { padding:12px 0 }
+      .brand { font-size:20px; gap:4px }
+      .brand svg { width:32px }
+      nav { gap:16px }
+      .hero { display:flex; flex-direction:column; padding:30px 0 16px; min-height:0 }
+      .intro { width:100%; padding:0 }
+      h1 { margin:8px 0 14px; font-size:clamp(34px,9.5vw,52px) }
+      :lang(en) h1 { font-size:clamp(30px,7.8vw,44px) }
+      .lead { max-width:100%; line-height:1.7 }
+      .address { margin-top:22px; width:100%; justify-content:space-between }
+      code { font-size:clamp(13px,3.65vw,16px) }
+      .scene { margin:20px 0 0; width:min(100%,420px) }
+      #guide { padding:26px 0 32px }
+      .snippet { flex-direction:column; align-items:stretch; padding:14px }
+      .snippet code { font-size:14px }
+      .notes pre { padding:12px; font-size:13px }
+      footer { flex-wrap:wrap; gap:0 12px; font-size:13px }
+      footer nav { font-size:13px; gap:14px }
+    }
+    @media (max-width:420px) {
+      nav { gap:12px }
+      header a[href="#guide"] { display:none }
+      #copy { width:44px; padding:0 }
+      #copy span { position:absolute; clip-path:inset(50%) }
+      .address { gap:4px; padding:5px 5px 5px 10px }
+      .scene { width:98% }
+    }
+  </style>
+  <noscript><style>.status, .copy, #lang, #demo { display:none } noscript { display:block; margin-top:8px; color:var(--muted) }</style></noscript>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 256 256" aria-hidden="true">
+        <path fill="#24342d" d="M56 32H160A24 24 0 0 1 184 56V76H96A16 16 0 0 0 80 92V144H56A24 24 0 0 1 32 120V56A24 24 0 0 1 56 32Z"/>
+        <path fill="#537c60" d="M56 32H160A24 24 0 0 1 184 56V76H96A16 16 0 0 0 80 92V144H56A24 24 0 0 1 32 120V56A24 24 0 0 1 56 32Z" transform="rotate(180 128 128)"/>
+      </svg>
+      Nostr Relay
+    </div>
+    <nav aria-label="导航" data-label="Navigation">
+      <a href="#guide" data-en="Setup">接入指南</a>
+      <a href="https://github.com/puremixlab/kin-nostr-relay">GitHub
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+      <button type="button" id="lang" lang="en">English</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <div class="status" data-state="pending">
+          <span role="status" id="health">正在检测连接</span>
+          <button id="retry" type="button" aria-label="重新检测中继连接" data-label="Test the relay again" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>
+          </button>
+        </div>
+        <h1 id="title" data-en="Decentralized comments">去中心化评论系统</h1>
+        <p class="lead" data-en="Readers can comment across sites with one Nostr identity. Anyone can verify their signatures. Site owners can store comments on a public relay or run their own.">读者用同一个 Nostr 身份在不同网站留言和回复，无需重复注册。每条评论都带有可验证的签名。站长可以将评论保存在公共中继，也可以自建中继。</p>
+        <div class="address">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+          <code id="endpoint">wss://comments.ethna.me/</code>
+          <button type="button" id="copy" class="copy">
+            <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+            <span data-en="Copy">复制地址</span>
+          </button>
+        </div>
+        <p id="feedback" class="feedback" role="status"></p>
+        <noscript>启用 JavaScript 即可检测连接，也可以直接选中上方地址复制。</noscript>
+      </div>
+      <svg class="scene" viewBox="0 0 640 444" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#e2ece4"/><stop offset=".61" stop-color="#f8f5df"/><stop offset="1" stop-color="#f9f5e6"/>
+          </linearGradient>
+          <linearGradient id="mist" x2="0" y2="1">
+            <stop stop-color="#80a497"/><stop offset="1" stop-color="#dce4ce"/>
+          </linearGradient>
+          <linearGradient id="sun" x2="0" y2="1">
+            <stop stop-color="#ed9461"/><stop offset="1" stop-color="#f6c983"/>
+          </linearGradient>
+          <clipPath id="horizon">
+            <path d="M53 306Q223 448 447 396Q555 370 607 298L599 220 560 223A226 193 0 0 0 108 223L53 231Z"/>
+          </clipPath>
+          <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="skewY(27)">
+            <path stroke="#142d25" opacity=".2" stroke-width=".8" d="M0 0V4"/>
+          </pattern>
+          <pattern id="water" width="114" height="15" patternUnits="userSpaceOnUse">
+            <path stroke="#63998b" stroke-width=".8" d="M6 3h25m14 1h46M30 11h32m22-2h24M4 8h11"/>
+          </pattern>
+          <path id="pine" d="M0 0v-43h.9V0M0-55l-4 14 2-1-5 12 4-1-6 12 4-1-6 13L0-10l11 3-6-13 4 1-6-12 4 1-5-12 2 1Z"/>
+          <g id="grove">
+            <use href="#pine" transform="translate(0 2) scale(.53)"/>
+            <use href="#pine" transform="translate(8 3) scale(.36)"/>
+            <use href="#pine" transform="translate(15 2) scale(.66)"/>
+            <use href="#pine" transform="translate(23 1) scale(.41)"/>
+            <use href="#pine" transform="translate(28 2) scale(.55)"/>
+            <use href="#pine" transform="translate(38 0) scale(.82)"/>
+            <use href="#pine" transform="translate(49 -1) scale(.54)"/>
+            <use href="#pine" transform="translate(57 0) scale(.65)"/>
+          </g>
+          <g id="ridge">
+            <use href="#grove"/><use href="#grove" x="60"/><use href="#grove" x="118"/>
+            <use href="#grove" x="174"/><use href="#grove" x="232"/><use href="#grove" x="290"/>
+          </g>
+        </defs>
+        <g clip-path="url(#horizon)">
+          <ellipse cx="334" cy="223" rx="226" ry="193" fill="url(#sky)"/>
+          <circle cx="230" cy="169" r="66" fill="url(#sun)"/>
+          <path fill="#fffdf2" opacity=".86" d="M63 151h58q9-12 26-9 9-21 36-10 6 1 9 9 15-3 21 6l48 4Zm353-14 32-4q9-13 26-10 11-14 30-5 5 2 10 10l45 9ZM109 168h119l-19 3h-89Z"/>
+          <path fill="#c5d5c6" d="M62 270v-41l60-27 22 5 42-19 22 3 64-29 27 11 12-2 51 25 68-8 46-22 42 12 16-4 66 39v69Z"/>
+          <path fill="#e5e8d6" d="m172 219 100-57-12 17 14-5 35 28-35-12-18 3-8-4-53 31Zm254-17 50-36 19 17-20-5-8 8-9-1Z"/>
+          <path fill="url(#mist)" d="m33 213 65-8 23-10 30 14 10-1 104 38 55-20 37 4 68-25 17 6 54-19 18 3 11-8 61 28v107H33Z"/>
+          <path fill="#dee5d7" d="m76 254 81 3 31-4 139 2 117-4 79 16-4 124-408 3Z"/>
+          <path fill="url(#water)" d="M92 258h412v130H92Z"/>
+          <path fill="#789e8f" d="M49 213q43-9 107 16l96 35-37 3-151-6Zm253 59 119-38 109-19 54 7-75 27-113 23Z"/>
+          <g fill="#789e8f"><use href="#ridge" transform="translate(116 224) skewY(18) scale(.31)"/><use href="#ridge" transform="translate(336 263) skewY(-15) scale(.48)"/></g>
+          <path fill="#4e7967" d="M56 248q47-19 115 12l78 37-52 4-140-12Zm244 53 171-51 142-39 10 78-177 22Z"/>
+          <g fill="#4e7967"><use href="#ridge" transform="translate(56 246) skewY(15) scale(.45)"/><use href="#ridge" transform="translate(342 294) skewY(-16) scale(.7)"/></g>
+          <path fill="#2e5747" d="M181 385q137-125 216-110 55 9 92 8l130-42 16 193H180Z"/>
+          <path fill="url(#hatch)" d="M181 385q137-125 216-110 55 9 92 8l130-42 16 193H180Z"/>
+          <g fill="#2e5747"><use href="#grove" transform="translate(260 330) skewY(-25) scale(1.15)"/><use href="#grove" transform="translate(445 287) scale(.9)"/><use href="#ridge" transform="translate(487 288) skewY(-13) scale(.85)"/></g>
+          <path fill="#173f34" d="M36 250q97 26 161 70t166 61l157-34 92-57v142H53Z"/>
+          <g fill="#173f34"><use href="#ridge" transform="translate(57 267) skewY(27) scale(.64)"/><use href="#pine" transform="translate(139 314) scale(1.55)"/><use href="#pine" transform="translate(168 331) scale(1.17)"/><use href="#ridge" transform="translate(384 389) skewY(-19) scale(.78)"/><use href="#pine" transform="translate(496 350) scale(1.58)"/><use href="#pine" transform="translate(527 333) scale(2)"/><use href="#pine" transform="translate(554 315) scale(1.4)"/></g>
+        </g>
+        <g stroke="#204e41" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M360 280 394 124l34 159M394 123V95" stroke-width="4"/>
+          <path d="m367 253 49-22-38-18 31-17-23-16 16-13-8-36-7 36 15 13-23 16 32 17-40 18 51 22-62 27m7-27 61 30M368 253h54m-50-22h44m-40-19h35m-32-16h30m-27-16h24m-22-13h20" stroke-width="2"/>
+          <path d="M394 146v126m-1-118-92 162m95-162 77 132" opacity=".6"/>
+          <path d="M376 159h36m-29-16h22m-49 136 77 4" stroke-width="5"/>
+          <path d="M378 159v-7h32v7m-25-15v-6h18v6" stroke-width="1.5"/>
+          <circle cx="394" cy="94" r="7" fill="#204e41" stroke="none"/>
+          <g stroke-width="3">
+            <path d="M378 77q-15 17 0 34m32-34q15 17 0 34"/>
+            <path opacity=".7" d="M366 65q-26 29 0 58m56-58q26 29 0 58"/>
+            <path opacity=".38" d="M354 53q-38 41 0 82m80-82q38 41 0 82"/>
+          </g>
+          <path stroke-width="1.8" d="M254 90q7-2 12 4 1-7 11-10m-42-14q6 0 9 4 2-6 7-7m29 44q6 0 9 3 2-6 7-7"/>
+        </g>
+      </svg>
+    </section>
+    <section id="guide" aria-labelledby="setup">
+      <h2 id="setup" data-en="Add comments with one line of HTML">一行代码接入评论</h2>
+      <p class="hint" data-en="Paste this line after the article in your template, inside the body. Publish over HTTPS and each article gets its own discussion.">把下面这行代码放进文章模板的 body 内，紧接在正文之后。通过 HTTPS 发布，每篇文章就有了独立的评论区。</p>
+      <div class="address snippet">
+        <code id="embed" dir="ltr">&lt;script src="https://comments.ethna.me/v1/comments.js" defer&gt;&lt;/script&gt;</code>
+        <button type="button" class="copy" id="copy-code">
+          <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+          <span data-en="Copy code">复制代码</span>
+        </button>
+      </div>
+      <p id="code-feedback" class="feedback" role="status"></p>
+      <div class="extras">
+        <details id="demo">
+          <summary data-en="Try the live comment widget">在线体验留言与回复</summary>
+          <div class="notes">
+            <p>
+              <span data-en="This is a public discussion. Anyone can read it. To post or reply, use a browser signer that supports">这是公开讨论区，任何人都能阅读。留言和回复需要支持</span>
+              <a href="https://github.com/nostr-protocol/nips/blob/master/07.md">NIP-07</a>
+              <span data-en="and review the message before signing. Never paste a private key here.">的浏览器签名器。请在签名前核对内容，切勿在网页输入私钥。</span>
+            </p>
+            <p id="demo-state" role="status"></p>
+            <button id="reload" type="button" hidden data-en="Try again">重新加载</button>
+          </div>
+          <div id="nostr-comments"></div>
+        </details>
+        <details>
+          <summary data-en="Choose a position, theme, language or relay">指定位置、主题、语言和中继</summary>
+          <div class="notes">
+            <p data-en="By default, the widget appears at the script, follows the system theme and uses the page language. To choose a different spot, place the empty container there. Include only the settings you want to change.">默认在脚本位置显示评论，主题跟随系统，语言跟随网页。如需调整位置，把示例中的空容器放到目标位置。脚本仅需填写想修改的选项。</p>
+            <pre><code>&lt;div id="nostr-comments"&gt;&lt;/div&gt;
+&lt;script src="https://comments.ethna.me/v1/comments.js"
+  data-relay="wss://comments.ethna.me/"
+  data-theme="light"
+  data-lang="<span data-en="en">zh-CN</span>" defer&gt;&lt;/script&gt;</code></pre>
+            <p data-en="Set data-theme to auto, light or dark. Set data-lang to zh-CN or en. To use another compatible relay, replace data-relay with its wss:// address.">data-theme 可选 auto、light 或 dark，data-lang 可选 zh-CN 或 en。使用其他兼容中继时，将 data-relay 换成它的 wss:// 地址。</p>
+          </div>
+        </details>
+        <details>
+          <summary data-en="Keep the same discussion when an article moves">文章换地址后如何保留讨论</summary>
+          <div class="notes">
+            <p data-en="The widget uses the canonical URL or the current HTTPS URL, ignoring the query string and fragment. It derives a stable ID for ordinary URLs. Give each article its own path or canonical URL if your site uses query parameters to select articles.">组件优先使用网页的 canonical 地址，未设置时使用当前 HTTPS 地址。它忽略查询参数和片段，自动为普通网址生成固定标识。如果网站靠参数区分文章，请为每篇文章设置独立的路径或 canonical 地址。</p>
+            <p data-en="Keep the original canonical URL after a move. To reuse a known topic, set data-topic to its original HTTPS identifier. This relay accepts IDs up to 255 bytes ending in a lowercase UUID and a slash. Use a different ID for each article.">文章迁移后可以保留原 canonical 地址。已有讨论标识时，用 data-topic 指定原始 HTTPS 标识。本中继要求标识以小写 UUID 和斜杠结尾，最长 255 字节。请勿让多篇文章共用同一标识。</p>
+          </div>
+        </details>
+        <details>
+          <summary data-en="Host the script on your own site">在自己的网站托管脚本</summary>
+          <div class="notes">
+            <p>
+              <a href="/v1/comments.js" download="comments.js" data-en="Download comments.js">下载 comments.js</a>
+              <span data-en="and place it in your site’s /assets/ directory. Use this line instead of the hosted script.">并放在站点的 /assets/ 目录中。用下面这行代码替换上方的在线脚本。</span>
+            </p>
+            <pre><code>&lt;script src="/assets/comments.js" defer&gt;&lt;/script&gt;</code></pre>
+            <p data-en="A local copy still connects to the public relay by default. For sites with a Content Security Policy, allow the script source in script-src and the WSS relay in connect-src. The widget copies the script’s nonce to its style element if your style-src policy requires one.">本地脚本默认仍连接公共中继。如果网站设置了内容安全策略，请在 script-src 中允许脚本来源，在 connect-src 中允许中继的 wss:// 地址。若 style-src 要求使用 nonce，组件会把脚本标签上的 nonce 传给内置样式。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span data-en="Nostr Comment Relay">Nostr 评论中继</span>
+    <nav aria-label="相关链接" data-label="Related links">
+      <a href="https://github.com/nostr-protocol/nips/blob/master/22.md">NIP-22</a>
+      <a href="https://github.com/hoytech/strfry">strfry</a>
+      <a href="https://github.com/puremixlab/kinpage/blob/main/windows/docs/decentralized-comments.md#内置插件首版" data-en="Kinpage example ↗">Kinpage 接入示例 ↗</a>
+    </nav>
+  </footer>
+  <script>
+    const byId = id => document.getElementById(id);
+    const endpoint = byId("endpoint");
+    if (location.protocol === "https:") endpoint.textContent = "wss://" + location.host + "/";
+    const relay = endpoint.textContent;
+    const retry = byId("retry");
+    const health = byId("health");
+    let english = false;
+    let latency;
+
+    function renderHealth() {
+      const state = health.parentElement.dataset.state;
+      const labels = english
+        ? { pending: "Checking connection", ok: "Relay online", fail: "Unable to connect" }
+        : { pending: "正在检测连接", ok: "中继在线", fail: "暂时无法连接" };
+      health.textContent = labels[state] + (state === "ok" ? " · " + latency + " ms" : "");
+      retry.title = retry.getAttribute("aria-label");
+    }
+
+    function checkRelay() {
+      retry.disabled = true;
+      health.parentElement.dataset.state = "pending";
+      renderHealth();
+      const start = performance.now();
+      let socket, finished = false;
+      const timer = setTimeout(() => finish(false), 9000);
+      function finish(ok) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        socket?.close();
+        latency = Math.round(performance.now() - start);
+        health.parentElement.dataset.state = ok ? "ok" : "fail";
+        retry.disabled = false;
+        renderHealth();
+      }
+      try {
+        socket = new WebSocket(relay);
+        // Request no history and close on EOSE. Never sign or write an event.
+        socket.onopen = () => socket.send(JSON.stringify(["REQ", "health", { kinds: [1111], limit: 0 }]));
+        socket.onmessage = event => {
+          try {
+            const [type, id] = JSON.parse(event.data);
+            if (type === "EOSE" && id === "health") finish(true);
+            else if (type === "CLOSED" || type === "NOTICE") finish(false);
+          } catch { finish(false); }
+        };
+        socket.onerror = socket.onclose = () => finish(false);
+      } catch { finish(false); }
+    }
+    retry.onclick = checkRelay;
+    function bindCopy(button, source, feedback, zh, en) {
+      let timeout;
+      button.onclick = async () => {
+        clearTimeout(timeout);
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          feedback.textContent = english ? en : zh;
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          feedback.textContent = english ? "Text selected. Copy it manually." : "已选中文本，请手动复制";
+        }
+        timeout = setTimeout(() => { feedback.textContent = ""; }, 3000);
+      };
+    }
+    bindCopy(byId("copy"), endpoint, byId("feedback"), "中继地址已复制", "Address copied");
+    bindCopy(byId("copy-code"), byId("embed"), byId("code-feedback"), "接入代码已复制", "Code copied");
+
+    const demo = byId("demo");
+    let demoState = "idle";
+    function renderDemoStatus() {
+      const messages = english
+        ? { loading: "Loading comments…", failed: "Could not load the comment widget." }
+        : { loading: "正在加载评论…", failed: "评论组件加载失败。" };
+      byId("demo-state").textContent = messages[demoState] || "";
+      byId("reload").hidden = demoState !== "failed";
+    }
+    function loadDemo() {
+      if (!demo.open || demoState === "loading" || demoState === "ready") return;
+      demoState = "loading";
+      renderDemoStatus();
+      const script = document.createElement("script");
+      script.src = "/v1/comments.js";
+      script.dataset.relay = relay;
+      script.dataset.theme = "light";
+      script.dataset.topic = "https://comments.ethna.me/69f57512-9393-41fe-b2a3-0546c4ca4f52/";
+      script.onload = () => {
+        demoState = "ready";
+        renderDemoStatus();
+      };
+      script.onerror = () => {
+        script.remove();
+        demoState = "failed";
+        renderDemoStatus();
+      };
+      demo.append(script);
+    }
+    demo.addEventListener("toggle", loadDemo);
+    byId("reload").onclick = loadDemo;
+
+    function setLanguage(useEnglish) {
+      english = useEnglish;
+      document.documentElement.lang = english ? "en" : "zh-CN";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.dataset.zh ??= el.textContent;
+        el.textContent = english ? el.dataset.en : el.dataset.zh;
+      });
+      document.querySelectorAll("[data-label]").forEach(el => {
+        el.dataset.labelZh ??= el.getAttribute("aria-label");
+        el.setAttribute("aria-label", english ? el.dataset.label : el.dataset.labelZh);
+      });
+      document.title = byId("title").textContent + (english ? " · Nostr Comment Relay" : " · Nostr 评论中继");
+      const description = document.querySelector('meta[name="description"]');
+      description.dataset.zh ??= description.content;
+      description.content = english
+        ? "Decentralized Nostr comments for blogs, static sites and publishing platforms. Readers sign with their own keys. Websites can choose a relay or run their own."
+        : description.dataset.zh;
+      byId("lang").textContent = english ? "简体中文" : "English";
+      byId("lang").lang = english ? "zh-CN" : "en";
+      byId("feedback").textContent = "";
+      byId("code-feedback").textContent = "";
+      renderHealth();
+      renderDemoStatus();
+    }
+    byId("lang").onclick = () => setLanguage(!english);
+    setLanguage(!navigator.language.toLowerCase().startsWith("zh"));
+    checkRelay();
+  </script>
+</body>
+</html>
