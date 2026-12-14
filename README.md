@@ -10,6 +10,16 @@ Published Articles ── WSS ──┐
 Kinpage Sync       ── WSS ──┘                                  └── Go Write Policy (/app/comment-policy)
 ```
 
+## Add comments to a static site
+
+Place this line after the article in your HTTPS page template. [Try the widget](https://comments.ethna.me/#guide) or [build it from source](https://github.com/puremixlab/kin-nostr-comments).
+
+```html
+<script src="https://comments.ethna.me/v1/comments.js" defer></script>
+```
+
+The widget connects to `wss://comments.ethna.me/` by default. Set `data-relay` for a different relay. Kinpage publishes its own local copy when the plugin and site comments are enabled. Skip the extra script on those pages.
+
 ## Key Features
 
 - **Lightweight & Standalone**: Requires no Node.js, desktop apps, IPFS, Cloudflare accounts, or reader private keys at runtime.

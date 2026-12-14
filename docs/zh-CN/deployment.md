@@ -24,17 +24,21 @@ sudo certbot certonly --nginx -d comments.ethna.me
 
 根据实际域名与证书路径调整 [deploy/nginx.conf](../../deploy/nginx.conf) 后装入 Nginx 的 `http` 块（注意不要覆盖已存在的虚拟主机配置）。
 
-该配置仅转发根路径 `/`、覆盖 `X-Real-IP` 请求头、支持 [WebSocket 升级](https://nginx.org/en/docs/http/websocket.html)，并限制握手频率（`3r/s`、`burst=12`）与单 IP 并发连接数（`16`），同时使 `/metrics` 等管理路径对公网返回 `404`。
+浏览器访问根路径 `/` 时会看到[静态首页](../../deploy/index.html)。Nginx 将 [WebSocket 升级](https://nginx.org/en/docs/http/websocket.html) 和 NIP-11 请求转发给 strfry，覆盖 `X-Real-IP` 请求头，限制请求频率（`3r/s`、`burst=12`）与单 IP 并发连接数（`16`）。另行开放的静态资源只有 `/v1/comments.js`，包括 `/metrics` 在内的其他路径均返回 `404`。
 
 ```bash
+sudo install -D -m 0644 deploy/index.html /var/www/comments/index.html
+sudo install -D -m 0644 deploy/v1/comments.js /var/www/comments/v1/comments.js
 sudo install -m 0644 deploy/nginx.conf /etc/nginx/conf.d/kin-nostr-relay.conf
 sudo nginx -t && sudo systemctl reload nginx
+curl -fsSI -H 'Accept: text/html' https://comments.ethna.me/
+curl -fsSI https://comments.ethna.me/v1/comments.js
 curl -fsS -H 'Accept: application/nostr+json' https://comments.ethna.me/
 ```
 
 ## 4. 公网验收
 
-从外部网络对已登记的测试文章执行写探针（仅在自己管理的节点执行）：
+仅对自己管理的中继执行写探针。请先替换示例域名和测试文章标识。白名单模式使用 `write`，`site *` 模式改用 `write-open`。组件自动生成的文章标识可从渲染后评论区的 `data-topic` 属性获取。
 
 ```bash
 topic='https://journal.example/30ee7516-4a16-4e7c-bb21-8bdf9c8cff01/'

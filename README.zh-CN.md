@@ -10,6 +10,16 @@
 Kinpage 同步 ── WSS ──┘                                  └── Go 写入策略 (/app/comment-policy)
 ```
 
+## 静态网站接入
+
+将下面这行代码放在 HTTPS 文章模板正文之后。可查看[在线示例](https://comments.ethna.me/#guide)和[独立组件源码](https://github.com/puremixlab/kin-nostr-comments)。
+
+```html
+<script src="https://comments.ethna.me/v1/comments.js" defer></script>
+```
+
+组件默认连接 `wss://comments.ethna.me/`，可用 `data-relay` 指定其他中继。Kinpage 启用插件和站点评论后会随站点发布本地脚本，无需再插入上面的代码。
+
 ## 核心特性
 
 - **轻量独立**：运行服务无需 Node.js、桌面程序、IPFS、Cloudflare 账号或读者私钥。

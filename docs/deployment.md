@@ -24,17 +24,21 @@ If only port `443` is open, use DNS-01 validation and ensure renewal hooks reloa
 
 Adjust [deploy/nginx.conf](../deploy/nginx.conf) with your domain and certificate paths, then include it inside Nginx's `http` block (without overwriting existing virtual hosts).
 
-The config proxies only the root path `/`, overwrites `X-Real-IP`, supports [WebSocket upgrades](https://nginx.org/en/docs/http/websocket.html), rate-limits handshakes (`3r/s`, `burst=12`) and concurrent connections per IP (`16`), and returns `404` for `/metrics` and any other paths.
+The root path serves [the homepage](../deploy/index.html) to browsers and forwards [WebSocket upgrades](https://nginx.org/en/docs/http/websocket.html) and NIP-11 requests to strfry. Nginx sets `X-Real-IP` and limits requests to 3 per second with a burst of 12 and 16 concurrent connections per IP. Only `/v1/comments.js` is available as an additional public asset. Other paths, including `/metrics`, return `404`.
 
 ```bash
+sudo install -D -m 0644 deploy/index.html /var/www/comments/index.html
+sudo install -D -m 0644 deploy/v1/comments.js /var/www/comments/v1/comments.js
 sudo install -m 0644 deploy/nginx.conf /etc/nginx/conf.d/kin-nostr-relay.conf
 sudo nginx -t && sudo systemctl reload nginx
+curl -fsSI -H 'Accept: text/html' https://comments.ethna.me/
+curl -fsSI https://comments.ethna.me/v1/comments.js
 curl -fsS -H 'Accept: application/nostr+json' https://comments.ethna.me/
 ```
 
 ## 4. Public Verification
 
-From an external network, run the write probe against a registered test article (only run write probes on relays you manage):
+Only probe relays you manage. Replace the example domain and test article before running these commands. Use `write` for an allowlist and `write-open` for `site *`. To look up a widget-generated ID, inspect the rendered section's `data-topic` attribute.
 
 ```bash
 topic='https://journal.example/30ee7516-4a16-4e7c-bb21-8bdf9c8cff01/'
