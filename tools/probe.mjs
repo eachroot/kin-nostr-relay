@@ -125,7 +125,7 @@ export async function readProbe(relay, pair, Socket = WebSocket) {
   });
 }
 
-export async function writeProbe(relay, topic, Socket = WebSocket) {
+export async function writeProbe(relay, topic, Socket = WebSocket, allSites = false) {
   checkTopic(topic);
   const first = sign(topic);
   const pair = [first, sign(topic, relay, first)];
@@ -143,7 +143,11 @@ export async function writeProbe(relay, topic, Socket = WebSocket) {
       }
       reader.send("CLOSE", "live");
       await publish(writer, sign(topic, relay, null, 1), "非评论", false);
-      await publish(writer, sign(other()), "未登记的文章", false);
+      if (allSites) {
+        await publish(writer, sign(other() + "not-an-article/"), "无效文章标识", false);
+      } else {
+        await publish(writer, sign(other()), "未登记的文章", false);
+      }
       await publish(writer, { ...sign(topic), sig: "0".repeat(128) }, "无效签名", false);
     });
   });
@@ -199,9 +203,9 @@ export async function replay(relay, topic, events, Socket = WebSocket) {
 
 async function main(args) {
   const [mode, relay, topicOrFile, file] = args;
-  if (mode === "write" && args.length === 4) {
+  if ((mode === "write" || mode === "write-open") && args.length === 4) {
     if (existsSync(file)) throw new Error("验收记录已存在，请换用新文件名");
-    const pair = await writeProbe(relay, topicOrFile);
+    const pair = await writeProbe(relay, topicOrFile, WebSocket, mode === "write-open");
     writeFileSync(file, JSON.stringify(pair, null, 2) + "\n", { flag: "wx" });
     console.log("通过留言、回复、实时推送、策略拒绝、签名、#I 历史与隔离验证。记录已保存", file);
   } else if (mode === "replay" && args.length === 4) {
@@ -210,7 +214,7 @@ async function main(args) {
     await readProbe(relay, JSON.parse(readFileSync(topicOrFile, "utf8")));
     console.log("只读复验通过。已确认原始留言和回复、签名与 #I 隔离。");
   } else {
-    throw new Error("node tools/probe.mjs write <relay> <topic> <new.json>\nnode tools/probe.mjs read <relay> <saved.json>\nnode tools/probe.mjs replay <relay> <topic> <comments.json>");
+    throw new Error("node tools/probe.mjs write|write-open <relay> <topic> <new.json>\nnode tools/probe.mjs read <relay> <saved.json>\nnode tools/probe.mjs replay <relay> <topic> <comments.json>");
   }
 }
 

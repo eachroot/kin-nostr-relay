@@ -40,6 +40,30 @@ func TestRegistry(t *testing.T) {
 	}
 }
 
+func TestAllSites(t *testing.T) {
+	reg, err := loadRegistry(strings.NewReader("# shared relay\nsite *\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, accepted := range []string{topic, "https://other.example/" + id, "https://ethna.me/ipns/Example/" + id} {
+		if !reg.allows(accepted) {
+			t.Errorf("rejected %s", accepted)
+		}
+	}
+	for _, bad := range []string{"http://example.org/" + id, "https://user@example.org/" + id, "https:///" + id,
+		root + "not-an-id/", root + strings.ToUpper(id), topic + "?x", root + "#/" + id,
+		root + "?article=/" + id, root + "name" + id, root + strings.Repeat("a", 220) + "/" + id} {
+		if reg.allows(bad) {
+			t.Errorf("accepted %s", bad)
+		}
+	}
+	for _, bad := range []string{"topic *", "site *\ntopic " + topic, "site " + root + "\nsite *"} {
+		if _, err := loadRegistry(strings.NewReader(bad)); err == nil {
+			t.Errorf("accepted ambiguous rules %q", bad)
+		}
+	}
+}
+
 func sample() event {
 	return event{ID: strings.Repeat("a", 64), Pubkey: strings.Repeat("b", 64), Kind: 1111, Content: "留言",
 		Tags: [][]string{{"I", topic}, {"K", "web"}, {"i", topic}, {"k", "web"}}}

@@ -3,3 +3,5 @@ topic https://journal.example/30ee7516-4a16-4e7c-bb21-8bdf9c8cff01/
 # Optional: register an HTTPS root plus any single lowercase UUID article path.
 # site https://journal.example/
 # site https://ethna.me/ipns/REPLACE_WITH_YOUR_IPNS/
+# To accept UUID articles on all HTTPS sites, replace ALL rules with:
+# site *
