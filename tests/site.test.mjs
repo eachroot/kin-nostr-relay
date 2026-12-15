@@ -33,6 +33,9 @@ for (const [lang, prefix] of [["en", ""], ["zh-CN", "zh/"]]) {
     assert.ok(html.includes(`rel="canonical" href="${origin + prefix}"`));
     assert.ok(read("sitemap.xml").includes(`<loc>${origin + prefix}</loc>`));
     assert.equal(html.match(/<h1>/g)?.length, 1);
+    for (const host of ["eachroot.org", "kinpin.eachroot.org"]) {
+      assert.ok(html.includes(`href="https://${host}/${prefix}"`), host);
+    }
     const ids = [...html.matchAll(/<[^>]*? id="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(ids).size, ids.length);
     for (const id of ["guide", "how", "faq", "source", "copy", "language", "menu", "nav", "demo", "nostr-comments"]) {
