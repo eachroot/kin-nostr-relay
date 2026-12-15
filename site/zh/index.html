@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KinTalk 邻语 · 静态网站评论</title>
+  <meta name="description" content="用一行 HTML 为静态网站添加留言和回复。试用 KinTalk-kit 网页组件，阅读公开讨论，或自建 Nostr 评论中继。">
+  <meta name="theme-color" content="#fcfbf6">
+  <link rel="canonical" href="https://kintalk.eachroot.org/zh/">
+  <link rel="alternate" hreflang="en" href="https://kintalk.eachroot.org/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kintalk.eachroot.org/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://kintalk.eachroot.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kintalk.eachroot.org/zh/">
+  <meta property="og:title" content="KinTalk 邻语 · 静态网站评论">
+  <meta property="og:description" content="用一行 HTML 为静态网站添加留言和回复。试用 KinTalk-kit 网页组件，阅读公开讨论，或自建 Nostr 评论中继。">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/InterVariable.woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="../assets/icon.svg" alt="" width="33" height="33">KinTalk</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#guide">接入指南</a>
+        <a href="#how">工作原理</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="tools">
+        <a id="language" href="../" lang="en" hreflang="en"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg> English</a>
+        <a class="github" href="https://github.com/eachroot/kintalk">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <button type="button" id="menu" hidden aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">KinTalk 邻语 · Nostr</p>
+        <h1>给静态网站<br><span>加上评论。</span></h1>
+        <p class="lead">只需一行 HTML，就能让读者在文章下方留言和回复。即使你的电脑关机，讨论也能继续。</p>
+        <div class="actions">
+          <a class="button primary" href="#guide">接入评论 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 14l7 7 7-7"/></svg></a>
+          <a class="button" href="#demo">在线体验</a>
+        </div>
+      </div>
+      <img class="landscape" src="../assets/landscape.svg" width="720" height="556" alt="" fetchpriority="high">
+    </section>
+    <section id="guide" class="wrap split guide">
+      <div>
+        <p class="eyebrow">01 / 接入指南</p>
+        <h2>一行代码接入</h2>
+        <p>把这行脚本放在 HTTPS 文章模板的正文下方，每页只加一次。发布后打开文章，滚动到底部即可看到评论区。</p>
+        <a class="out" href="https://github.com/eachroot/kintalk-kit">KinTalk-kit 组件文档 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <div>
+        <div class="snippet">
+          <div><span>HTML</span><button type="button" id="copy" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg> <span>复制</span></button></div>
+          <pre tabindex="0" dir="ltr"><code id="source">&lt;script src="https://comments.ethna.me/v1/comments.js" defer&gt;&lt;/script&gt;</code></pre>
+        </div>
+        <p id="notice" role="status"></p>
+        <p class="note">使用 KinPage（邻页）？启用 Nostr 评论插件，在站点设置中开启评论并重新发布。KinPage 会自动带上本地脚本，无需再粘贴代码。</p>
+      </div>
+    </section>
+    <section class="wrap demo" aria-label="在线体验">
+      <details id="demo">
+        <summary>体验真实评论区</summary>
+        <p>这里会加载 comments.ethna.me 上的公开讨论，任何人都能阅读。要留言或回复，请在支持 <a href="https://github.com/nostr-protocol/nips/blob/master/07.md">NIP-07</a> 的浏览器签名器中核对并确认。请勿在页面输入私钥。</p>
+        <p id="demo-state" role="status"></p>
+        <button type="button" id="retry" class="button" hidden>重新加载</button>
+        <noscript><p>请启用 JavaScript 加载组件。</p></noscript>
+        <div id="nostr-comments"></div>
+      </details>
+    </section>
+    <section id="how" class="tint">
+      <div class="wrap">
+        <p class="eyebrow">02 / 工作原理</p>
+        <h2>文章和讨论，分别在哪里？</h2>
+        <ol class="flow">
+          <li><h3>你的文章</h3><p>文章依旧托管在你的网站。KinTalk-kit 按文章的规范网址找到对应的讨论。</p></li>
+          <li><h3>你的读者</h3><p>读者无需登录即可阅读，用 Nostr 浏览器扩展签名后就能留言和回复。站点无需管理账号和密码。</p></li>
+          <li><h3>评论中继</h3><p>浏览器直接连接 Nostr 中继。只要站点和中继保持在线，关掉自己的电脑后，读者仍可继续讨论。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap split" id="faq">
+      <div>
+        <p class="eyebrow">03 / FAQ</p>
+        <h2>常见问题</h2>
+      </div>
+      <div>
+        <details>
+          <summary>一定要用 KinPage 才能接入吗？</summary>
+          <p>不需要。能编辑 HTML 模板的 HTTPS 网站都可以接入 KinTalk-kit。组件自带界面、样式和签名校验。</p>
+        </details>
+        <details>
+          <summary>怎样指定评论区的位置？</summary>
+          <p>在想显示评论的位置放置 <code>&lt;div id="nostr-comments"&gt;&lt;/div&gt;</code>。省略容器时，正文里的脚本会在插入位置显示组件。</p>
+        </details>
+        <details>
+          <summary>文章换地址后，怎样延续原来的讨论？</summary>
+          <p>保留原来的 canonical 地址，或用 <code>data-topic</code> 指定原讨论标识。组件默认忽略查询参数和片段，每篇文章应使用独立的标识。</p>
+        </details>
+        <details>
+          <summary>可以自建评论中继吗？</summary>
+          <p>可以。默认中继是 <code>wss://comments.ethna.me/</code>。通过脚本的 <code>data-relay</code> 属性可以指定兼容的 NIP-22 中继。<a class="out" href="https://github.com/eachroot/kintalk/blob/main/docs/zh-CN/deployment.md">部署指南 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://eachroot.org/"><img src="../assets/eachroot.svg" alt="EachRoot" width="115" height="25"></a>
+    <nav aria-label="产品">
+      <a href="https://kinpage.eachroot.org/zh/">KinPage</a>
+      <a href="https://kinpin.eachroot.org/">KinPin</a>
+      <a href="#top">KinTalk</a>
+      <a href="https://kinlink.eachroot.org/zh/">KinLink</a>
+    </nav>
+    <a class="out" href="https://github.com/eachroot/kintalk">查看源码 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </footer>
+</body>
+</html>

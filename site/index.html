@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KinTalk · Nostr comments for static sites</title>
+  <meta name="description" content="Add comments and replies to a static site with one line of HTML. Try KinTalk-kit, read a public Nostr discussion, or set up your own relay.">
+  <meta name="theme-color" content="#fcfbf6">
+  <link rel="canonical" href="https://kintalk.eachroot.org/">
+  <link rel="alternate" hreflang="en" href="https://kintalk.eachroot.org/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kintalk.eachroot.org/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://kintalk.eachroot.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kintalk.eachroot.org/">
+  <meta property="og:title" content="KinTalk · Nostr comments for static sites">
+  <meta property="og:description" content="Add comments and replies to a static site with one line of HTML. Try KinTalk-kit, read a public Nostr discussion, or set up your own relay.">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/InterVariable.woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/site.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="./assets/icon.svg" alt="" width="33" height="33">KinTalk</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#guide">Setup</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="tools">
+        <a id="language" href="./zh/" lang="zh-CN" hreflang="zh-CN"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg> 中文</a>
+        <a class="github" href="https://github.com/eachroot/kintalk">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <button type="button" id="menu" hidden aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">KinTalk · Nostr</p>
+        <h1>Comments for<br><span>static sites.</span></h1>
+        <p class="lead">Add signed comments and replies with one line of HTML. Readers can keep the conversation going even when your computer is off.</p>
+        <div class="actions">
+          <a class="button primary" href="#guide">Add comments <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 14l7 7 7-7"/></svg></a>
+          <a class="button" href="#demo">Live demo</a>
+        </div>
+      </div>
+      <img class="landscape" src="./assets/landscape.svg" width="720" height="556" alt="" fetchpriority="high">
+    </section>
+    <section id="guide" class="wrap split guide">
+      <div>
+        <p class="eyebrow">01 / Setup</p>
+        <h2>One line of HTML</h2>
+        <p>Place this script once, just after the article in your HTTPS page template. Publish the page and scroll to the end to see the discussion.</p>
+        <a class="out" href="https://github.com/eachroot/kintalk-kit">KinTalk-kit documentation <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <div>
+        <div class="snippet">
+          <div><span>HTML</span><button type="button" id="copy" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg> <span>Copy</span></button></div>
+          <pre tabindex="0" dir="ltr"><code id="source">&lt;script src="https://comments.ethna.me/v1/comments.js" defer&gt;&lt;/script&gt;</code></pre>
+        </div>
+        <p id="notice" role="status"></p>
+        <p class="note">Using KinPage? Enable the Nostr comments plugin, turn on comments for the site, then publish again. KinPage includes its own copy of the script.</p>
+      </div>
+    </section>
+    <section class="wrap demo" aria-label="Live demo">
+      <details id="demo">
+        <summary>Try the live comment section</summary>
+        <p>This opens a public discussion hosted on comments.ethna.me. Anyone can read it. To post or reply, review the message in a browser signer that supports <a href="https://github.com/nostr-protocol/nips/blob/master/07.md">NIP-07</a>. Never enter a private key on this page.</p>
+        <p id="demo-state" role="status"></p>
+        <button type="button" id="retry" class="button" hidden>Try again</button>
+        <noscript><p>Enable JavaScript to load the widget.</p></noscript>
+        <div id="nostr-comments"></div>
+      </details>
+    </section>
+    <section id="how" class="tint">
+      <div class="wrap">
+        <p class="eyebrow">02 / How it works</p>
+        <h2>Where the discussion lives</h2>
+        <ol class="flow">
+          <li><h3>Your article</h3><p>The page stays on your site. KinTalk-kit uses the canonical address to find the right conversation for each article.</p></li>
+          <li><h3>Your readers</h3><p>Anyone can read. Readers sign a comment or reply with a Nostr browser extension. Your site needs no accounts or password database.</p></li>
+          <li><h3>The relay</h3><p>The browser talks directly to a Nostr relay. As long as the site and relay stay online, the discussion can continue with your computer off.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap split" id="faq">
+      <div>
+        <p class="eyebrow">03 / FAQ</p>
+        <h2>Common questions</h2>
+      </div>
+      <div>
+        <details>
+          <summary>Do I need KinPage to use KinTalk?</summary>
+          <p>No. You can use KinTalk-kit on any HTTPS site that lets you edit the HTML template. The widget includes its own styles and signature checks.</p>
+        </details>
+        <details>
+          <summary>Where do comments appear?</summary>
+          <p>Place <code>&lt;div id="nostr-comments"&gt;&lt;/div&gt;</code> where you want them. Without a container, a script in the article body displays the widget at the script position.</p>
+        </details>
+        <details>
+          <summary>What happens if an article moves?</summary>
+          <p>Keep its original canonical URL or set <code>data-topic</code> to the existing discussion identifier. Query strings and fragments are ignored by default. Give each article its own identifier.</p>
+        </details>
+        <details>
+          <summary>Can I host my own relay?</summary>
+          <p>Yes. The default is <code>wss://comments.ethna.me/</code>. To use a compatible NIP-22 relay, set <code>data-relay</code> on the script. <a class="out" href="https://github.com/eachroot/kintalk/blob/main/docs/deployment.md">Deployment guide <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://eachroot.org/"><img src="./assets/eachroot.svg" alt="EachRoot" width="115" height="25"></a>
+    <nav aria-label="Products">
+      <a href="https://kinpage.eachroot.org/">KinPage</a>
+      <a href="https://kinpin.eachroot.org/">KinPin</a>
+      <a href="#top">KinTalk</a>
+      <a href="https://kinlink.eachroot.org/">KinLink</a>
+    </nav>
+    <a class="out" href="https://github.com/eachroot/kintalk">Source code <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </footer>
+</body>
+</html>
