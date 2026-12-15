@@ -1,5 +1,5 @@
 {
-  "name": "kin-nostr-relay",
+  "name": "@eachroot/kintalk",
   "private": true,
   "engines": {
     "node": ">=22.4.0"

@@ -1,13 +1,13 @@
-# Kinpage Integration & Migration
+# KinPage Integration & Migration
 
 **English** | [简体中文](zh-CN/kinpage-migration.md)
 
-## 1. Enabling in Kinpage
+## 1. Enabling in KinPage
 
-1. Enable the "Nostr Comments" plugin in Kinpage's Plugin Manager, then enable comments in site settings and enter the verified `wss://` URL.
+1. Enable the "Nostr Comments" plugin in KinPage's Plugin Manager, then enable comments in site settings and enter the verified `wss://` URL.
 2. For new sites, choose a stable HTTPS comment root URL. For existing sites switching relays, keep the original root URL and article IDs.
-3. Republish the site, close Kinpage, and use two readers' NIP-07 signers on the public HTTPS article page to post a comment and a reply. Open the article in a new session to verify both appear in the same thread.
-4. Reopen Kinpage to sync the inbox, approve and archive the comments, republish, and verify the static comments.
+3. Republish the site, close KinPage, and use two readers' NIP-07 signers on the public HTTPS article page to post a comment and a reply. Open the article in a new session to verify both appear in the same thread.
+4. Reopen KinPage to sync the inbox, approve and archive the comments, republish, and verify the static comments.
 
 ## 2. Replaying from a Trial Archive
 

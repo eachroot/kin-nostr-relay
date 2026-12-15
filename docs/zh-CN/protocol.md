@@ -2,7 +2,7 @@
 
 [English](../protocol.md) | **简体中文**
 
-当前版本实现了 Kinpage 发布组件使用的 [NIP-22](https://github.com/nostr-protocol/nips/blob/master/22.md) 网页评论子集，面向单节点小规模运行。
+当前版本实现了 KinPage 发布组件使用的 [NIP-22](https://github.com/nostr-protocol/nips/blob/master/22.md) 网页评论子集，面向单节点小规模运行。
 
 ## 1. 事件与标签校验
 
