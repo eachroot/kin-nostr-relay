@@ -2,6 +2,8 @@
 
 **English** | [简体中文](zh-CN/deployment.md)
 
+The [KinTalk product page](https://kintalk.eachroot.org/) introduces the service. The domain `kintalk.eachroot.com` is reserved for site management. Keep using `wss://comments.ethna.me/` for public Nostr events or configure your own relay.
+
 ## 1. Host, DNS & Firewall
 
 - Provision an always-on Linux host with [Docker Engine and Compose v2](https://docs.docker.com/engine/install/ubuntu/), persistent storage, and time sync (NTP).
