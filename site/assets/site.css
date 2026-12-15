@@ -1,0 +1,176 @@
+@font-face {
+  font-family: Inter;
+  src: url(InterVariable.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fcfbf6;
+  --ink: #122f25;
+  --accent: #376c54;
+  --text: #465850;
+  --light: #edf3eb;
+  --line: #d4dcd2;
+  --radius: 13px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.65 Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  scroll-padding-top: 94px;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, pre, ol { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+button { padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
+a, button, summary { touch-action: manipulation; }
+a:hover, button:hover, summary:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+[hidden] { display: none !important; }
+img { display: block; }
+.wrap { width: min(1160px, 88%); margin-inline: auto; }
+.skip { position: fixed; left: 1rem; top: -9rem; z-index: 10; padding: .6rem; background: white; }
+.skip:focus { top: 1rem; }
+header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar, .brand, nav, .tools, .tools a, .out, .actions, .button, .links, footer {
+  display: flex;
+  align-items: center;
+}
+.bar, footer { justify-content: space-between; font-weight: 550; font-size: .9rem; gap: 25px; }
+.bar { min-height: 77px; }
+.bar a, footer a, .button { text-decoration: none; }
+.brand { gap: 9px; font-size: 1.53rem; font-weight: 785; letter-spacing: -.055em; }
+nav { gap: clamp(20px, 3vw, 40px); }
+.tools { gap: 22px; }
+.tools a, .out { gap: 6px; }
+.tools a, nav a, .out, #menu { min-height: 44px; align-content: center; }
+.github, .button { border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent); border-radius: 99px; }
+.github { padding-inline: 17px; }
+#menu { display: grid; place-items: center; width: 44px; margin-right: -10px; }
+#menu svg { width: 23px; height: 23px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  padding-block: clamp(52px, 6vw, 96px) clamp(68px, 7vw, 110px);
+}
+.landscape { width: 110%; height: auto; justify-self: center; }
+.hero > div { position: relative; z-index: 1; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 670;
+  font-size: .76rem;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -.055em; font-weight: 710; text-wrap: balance; }
+h1 { margin-block: 23px; font-size: clamp(2.65rem, 5.62vw, 4.7rem); line-height: 1.066; }
+h1 span { color: var(--accent); }
+h2 { font-size: clamp(2rem, 3.1vw, 2.75rem); margin: 18px 0; }
+h3 { font-size: 1.15rem; letter-spacing: -.025em; line-height: 1.4; margin-bottom: 7px; }
+:lang(zh-CN):is(h1,h2,h3) { letter-spacing: -.035em; line-height: 1.3; }
+h1:lang(zh-CN) { font-size: clamp(3rem, 5.6vw, 4.9rem); line-height: 1.16; }
+p { color: var(--text); text-wrap: pretty; overflow-wrap: anywhere; }
+.lead { max-width: min(28rem, 94%); font-size: clamp(1.04rem, 1.35vw, 1.17rem); letter-spacing: -.014em; }
+.actions { margin-top: 33px; gap: 13px; flex-wrap: wrap; }
+.button { justify-content: center; font-size: .955rem; font-weight: 620; padding: 0 24px; min-height: 52px; gap: 10px; }
+.button:hover, .github:hover { background: var(--light); border-color: var(--accent); }
+.primary { background: var(--ink); border-color: var(--ink); color: white; }
+.primary:hover { background: var(--accent); color: white; }
+
+.split, .relay { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8%; }
+.split, .tint { padding-block: clamp(58px, 6vw, 90px); }
+.guide, footer { border-top: 1px solid var(--line); }
+.links { flex-wrap: wrap; gap: 0 21px; }
+.links, .split > div > .out, .relay .out { margin-top: 15px; }
+.out { display: inline-flex; color: var(--accent); font-size: .94rem; font-weight: 630; }
+.out svg { flex-shrink: 0; }
+.out:hover { color: var(--ink); }
+.snippet { color: #fcfbf6; background: var(--ink); border-radius: var(--radius); overflow: hidden; }
+.snippet div, #copy { display: flex; align-items: center; }
+.snippet div { justify-content: space-between; font-size: .8rem; font-weight: 560; padding-inline: 19px; min-height: 48px; border-bottom: 1px solid #ffffff38; }
+#copy { gap: 6px; min-height: 44px; }
+#copy:hover { color: #ffce88; }
+.snippet :focus-visible { outline-color: white; outline-offset: -2px; }
+code { font: .91em/1.7 Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; }
+pre { padding: 20px; white-space: pre-wrap; }
+pre code { font-size: .92rem; user-select: all; }
+.note, #notice { font-size: .94rem; }
+.note { margin-top: 18px; }
+#notice:not(:empty) { margin-top: 10px; color: var(--accent); }
+ol { list-style: none; counter-reset: step; padding: 0; }
+li { position: relative; counter-increment: step; }
+li::before { content: counter(step, decimal-leading-zero); font-size: .8rem; font-weight: 670; color: var(--accent); }
+.steps li { padding-left: 62px; }
+.steps li + li { margin-top: 29px; }
+.steps li::before { position: absolute; left: 0; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--light); }
+.tint { background: var(--light); }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; margin-top: 42px; }
+.flow li::before { display: block; padding-bottom: 10px; margin-bottom: 21px; border-bottom: 1px solid var(--line); }
+.relay { align-items: center; margin-top: 46px; border-top: 1px solid var(--line); padding-top: 38px; }
+.demo { margin-bottom: clamp(58px, 6vw, 88px); }
+.demo details { background: var(--light); border: 0; padding-inline: clamp(18px, 3vw, 42px); border-radius: var(--radius); }
+.demo details[open] { padding-bottom: 20px; }
+.demo summary { padding-block: 26px; }
+#nostr-comments { max-width: 100%; min-width: 0; }
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary { display: flex; gap: 18px; justify-content: space-between; align-items: center; padding: 22px 0; list-style: none; cursor: pointer; font-weight: 620; font-size: 1.08rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-weight: 400; font-size: 1.55rem; line-height: 1; }
+details[open] > summary::after { content: "−"; }
+details p:not(:empty) { margin-bottom: 24px; }
+footer { padding-block: 36px; }
+
+@media (max-width: 980px) {
+  .wrap { width: 91%; }
+  .bar, footer { gap: 15px; }
+  .split, .relay { gap: 5%; }
+  .actions { gap: 10px; }
+  .button { padding-inline: 17px; font-size: .91rem; }
+  .flow { gap: 3%; }
+  .hero { padding-block: 62px; }
+}
+@media (max-width: 800px) {
+  .wrap { width: min(89%, 600px); }
+  .bar { min-height: 66px; flex-wrap: wrap; gap: 0; }
+  .bar nav { width: 100%; order: 3; justify-content: space-between; }
+  .bar:has(#menu[aria-expanded="false"]:not([hidden])) nav { display: none; }
+  .tools { gap: 15px; }
+  .github { border: 0; padding: 0; }
+  .hero, .split, .relay, .flow { grid-template-columns: 100%; gap: 30px; }
+  .hero { padding-block: 48px 32px; }
+  .landscape { width: 106%; max-width: 550px; }
+  h1 { font-size: clamp(2.5rem, 11.1vw, 4.4rem); margin-block: 18px; }
+  h1:lang(zh-CN) { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .lead { max-width: 34rem; }
+  .actions { margin-top: 24px; }
+  .actions .button { padding-inline: clamp(13px, 4.7vw, 24px); }
+  .flow { margin-top: 30px; }
+  .flow li::before { margin-bottom: 14px; }
+  .steps li { padding-left: 51px; }
+  .steps li::before { width: 36px; height: 36px; }
+  .split, .tint { padding-block: 48px; }
+  footer { flex-wrap: wrap; }
+  footer nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
+}
+@media (max-width: 460px) {
+  .brand { font-size: 1.29rem; gap: 6px; }
+  .brand img { width: 28px; height: 28px; }
+  .tools { font-size: .84rem; gap: 11px; }
+  .tools .github svg, #language svg { display: none; }
+  .actions .button { font-size: .875rem; gap: 5px; min-height: 48px; }
+  .bar nav, footer nav { font-size: .84rem; gap: 8px; }
+  .steps li { padding-left: 44px; }
+}
+@media (max-width: 365px) {
+  .actions .button { padding-inline: 11px; font-size: .82rem; }
+  .tools { gap: 9px; }
+  .tools #menu { width: 35px; }
+  .bar nav { font-size: .8rem; }
+}
