@@ -1,24 +1,24 @@
-# kin-nostr-relay
+# KinTalk（邻语）
 
 [English](README.md) | **简体中文**
 
-独立运行的 Kinpage 网站评论中继，基于 [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) 与自定义 Go 写入策略构建。部署在常在线的 Linux 主机后，读者浏览器可通过 WSS 直接读写评论；关闭 Kinpage 客户端或站长电脑均不影响中继运行，文章仍由原站点托管。
+KinTalk 为 [KinPage](https://github.com/eachroot/kinpage) 和其他静态网站提供可自托管的 Nostr 评论服务。中继基于 [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) 与自定义 Go 写入策略构建。部署在常在线的 Linux 主机后，读者浏览器可通过 WSS 直接读写评论；关闭 KinPage 客户端或站长电脑均不影响中继运行，文章仍由原站点托管。
 
 ```text
 已发布文章页 ── WSS ──┐
                       Nginx :443 ── 127.0.0.1:7777 ── strfry ── LMDB 数据卷
-Kinpage 同步 ── WSS ──┘                                  └── Go 写入策略 (/app/comment-policy)
+KinPage 同步 ── WSS ──┘                                  └── Go 写入策略 (/app/comment-policy)
 ```
 
 ## 静态网站接入
 
-将下面这行代码放在 HTTPS 文章模板正文之后。可查看[在线示例](https://comments.ethna.me/#guide)和[独立组件源码](https://github.com/eachroot/kin-nostr-comments)。
+将下面这行代码放在 HTTPS 文章模板正文之后。可查看[在线示例](https://comments.ethna.me/#guide)和[KinTalk-kit 网页组件源码](https://github.com/eachroot/kintalk-kit)。
 
 ```html
 <script src="https://comments.ethna.me/v1/comments.js" defer></script>
 ```
 
-组件默认连接 `wss://comments.ethna.me/`，可用 `data-relay` 指定其他中继。Kinpage 启用插件和站点评论后会随站点发布本地脚本，无需再插入上面的代码。
+组件默认连接 `wss://comments.ethna.me/`，可用 `data-relay` 指定其他中继。KinPage 启用插件和站点评论后会随站点发布本地脚本，无需再插入上面的代码。
 
 ## 核心特性
 
@@ -59,7 +59,7 @@ node tools/probe.mjs read ws://127.0.0.1:7777/ evidence.json
 | --- | --- |
 | [文章登记表与配置说明](docs/zh-CN/configuration.md) | `topic` / `site` / `site *` 规则、255 字节索引限制、热更新校验与环境变量 |
 | [公网部署与 Nginx WSS](docs/zh-CN/deployment.md) | DNS 与防火墙、Certbot TLS 证书、[deploy/nginx.conf](deploy/nginx.conf) 反代与公网探测 |
-| [接入 Kinpage 与数据迁移](docs/zh-CN/kinpage-migration.md) | Kinpage 插件配置、从 [trial/](trial/README.md) 试点归档迁入（`replay`）及切换回滚 |
+| [接入 KinPage 与数据迁移](docs/zh-CN/kinpage-migration.md) | KinPage 插件配置、从 [trial/](trial/README.md) 试点归档迁入（`replay`）及切换回滚 |
 | [运维：备份、恢复与升级](docs/zh-CN/operations.md) | `strfry export` 备份、独立卷 `import` 恢复演练、升级注意事项与监控指标 |
 | [协议边界与安全限制](docs/zh-CN/protocol.md) | NIP-22 `kind:1111` 校验规则、UTC 分钟限流参数与当前版本未开放能力 |
 

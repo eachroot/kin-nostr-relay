@@ -1,4 +1,4 @@
-/*! kin-nostr-comments v1.0.0
+/*! KinTalk-kit v1.0.0
 MIT License
 
 Copyright (c) 2022-2024 Planetable Development Team

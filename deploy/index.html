@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf6">
   <meta name="description" content="为博客、静态网站和内容平台接入基于 Nostr 的去中心化评论。读者用自己的密钥签名，网站可选择或自建评论中继。">
-  <title>去中心化评论系统 · Nostr 评论中继</title>
+  <title>KinTalk · Nostr 评论中继</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='4' width='23' height='16' rx='4' fill='%23213429'/%3E%3Crect x='9' y='12' width='22' height='16' rx='4' fill='%2353785e' stroke='%23fafaf6' stroke-width='2'/%3E%3C/svg%3E">
   <style>
     :root { --paper:#fafaf6; --ink:#172e27; --muted:#53655d; --green:#255c47; --line:#d8dfd6; --mono:ui-monospace,Consolas,monospace; }
@@ -112,11 +112,11 @@
         <path fill="#24342d" d="M56 32H160A24 24 0 0 1 184 56V76H96A16 16 0 0 0 80 92V144H56A24 24 0 0 1 32 120V56A24 24 0 0 1 56 32Z"/>
         <path fill="#537c60" d="M56 32H160A24 24 0 0 1 184 56V76H96A16 16 0 0 0 80 92V144H56A24 24 0 0 1 32 120V56A24 24 0 0 1 56 32Z" transform="rotate(180 128 128)"/>
       </svg>
-      Nostr Relay
+      KinTalk
     </div>
     <nav aria-label="导航" data-label="Navigation">
       <a href="#guide" data-en="Setup">接入指南</a>
-      <a href="https://github.com/eachroot/kin-nostr-relay">GitHub
+      <a href="https://github.com/eachroot/kintalk">GitHub
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
       </a>
       <button type="button" id="lang" lang="en">English</button>
@@ -278,7 +278,8 @@
     <nav aria-label="相关链接" data-label="Related links">
       <a href="https://github.com/nostr-protocol/nips/blob/master/22.md">NIP-22</a>
       <a href="https://github.com/hoytech/strfry">strfry</a>
-      <a href="https://github.com/eachroot/kinpage/blob/main/windows/docs/decentralized-comments.md#内置插件首版" data-en="Kinpage example ↗">Kinpage 接入示例 ↗</a>
+      <a href="https://github.com/eachroot/kintalk-kit">KinTalk-kit</a>
+      <a href="https://github.com/eachroot/kinpage/blob/main/windows/docs/decentralized-comments.md#内置插件首版" data-en="KinPage example ↗">KinPage 接入示例 ↗</a>
     </nav>
   </footer>
   <script>
@@ -396,7 +397,7 @@
         el.dataset.labelZh ??= el.getAttribute("aria-label");
         el.setAttribute("aria-label", english ? el.dataset.label : el.dataset.labelZh);
       });
-      document.title = byId("title").textContent + (english ? " · Nostr Comment Relay" : " · Nostr 评论中继");
+      document.title = "KinTalk" + (english ? " · Nostr Comment Relay" : " · Nostr 评论中继");
       const description = document.querySelector('meta[name="description"]');
       description.dataset.zh ??= description.content;
       description.content = english
