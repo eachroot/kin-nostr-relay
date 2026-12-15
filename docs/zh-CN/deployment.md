@@ -2,6 +2,8 @@
 
 [English](../deployment.md) | **简体中文**
 
+[KinTalk 产品页](https://kintalk.eachroot.org/) 介绍评论服务。`kintalk.eachroot.com` 预留给站主管理。公开的 Nostr 评论仍使用 `wss://comments.ethna.me/`，站主也可以选择自己的中继。
+
 ## 1. 主机、DNS 与防火墙准备
 
 - 准备常在线的 Linux 主机，安装 [Docker Engine 与 Compose v2](https://docs.docker.com/engine/install/ubuntu/)，配置持久磁盘与时间同步（NTP）。
