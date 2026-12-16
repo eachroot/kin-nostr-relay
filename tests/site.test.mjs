@@ -29,6 +29,7 @@ test("the Pages artifact contains only public site files", () => {
 for (const [lang, prefix] of [["en", ""], ["zh-CN", "zh/"]]) {
   test(lang + " metadata, relative assets, navigation and primary action", () => {
     const html = read(prefix + "index.html");
+    assert.ok(html.includes(`href="https://docs.eachroot.org/${prefix}kintalk/embed.html"`));
     assert.ok(!html.includes(String.fromCodePoint(0x2197)));
     assert.ok(!html.includes("M6 18 18 6M6 6h12v12"));
     assert.ok(html.includes('property="og:image" content="' + origin + 'share.png"'));
