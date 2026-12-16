@@ -12,6 +12,8 @@ KinPage 同步 ── WSS ──┘                                  └── G
 
 ## 静态网站接入
 
+访客无需账号或扩展即可公开留言和回复。浏览器会在首次发言时为本站保存身份，清除站点数据后会失去该身份。读者也可主动选择已有的 Nostr 签名器。[访客身份与隐私](https://docs.eachroot.org/zh/kintalk/threads.html)
+
 将下面这行代码放在 HTTPS 文章模板正文之后。可查看[在线示例](https://kintalk.eachroot.org/zh/#demo)和[独立组件源码](https://github.com/eachroot/kintalk-kit)。
 
 ```html
