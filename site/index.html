@@ -68,13 +68,13 @@
           <pre tabindex="0" dir="ltr"><code id="source">&lt;script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer&gt;&lt;/script&gt;</code></pre>
         </div>
         <p id="notice" role="status"></p>
-        <p class="note">Using KinPage 0.3.0 from the Microsoft Store? Enable the Nostr comments plugin, turn on comments for the site, then publish again. KinPage includes its own copy of the script.</p>
+        <p class="note">KinPage publishes its own copy of the script. Pages published with Store 0.3.0 still need a signer. For guest posting, republish with a build that includes KinTalk-kit 1.1 or later.</p>
       </div>
     </section>
     <section class="wrap demo" aria-label="Live demo">
       <details id="demo">
         <summary>Try the live comment section</summary>
-        <p>This opens a public discussion hosted on kintalk.eachroot.com. Anyone can read it. To post or reply, review the message in a browser signer that supports <a href="https://github.com/nostr-protocol/nips/blob/master/07.md">NIP-07</a>. Never enter a private key on this page.</p>
+        <p>Try the public discussion on kintalk.eachroot.com. Post or reply as a guest without an account or extension. To use your own identity, select a <a href="https://github.com/nostr-protocol/nips/blob/master/07.md">Nostr signer</a>. Never enter a private key on this page.</p>
         <p id="demo-state" role="status"></p>
         <button type="button" id="retry" class="button" hidden>Try again</button>
         <noscript><p>Enable JavaScript to load the widget.</p></noscript>
@@ -87,7 +87,7 @@
         <h2>Where the discussion lives</h2>
         <ol class="flow">
           <li><h3>Your article</h3><p>The page stays on your site. KinTalk-kit uses the canonical address to find the right conversation for each article.</p></li>
-          <li><h3>Your readers</h3><p>Anyone can read. Readers sign a comment or reply with a Nostr browser extension. Your site needs no accounts or password database.</p></li>
+          <li><h3>Your readers</h3><p>Reading creates no identity. The first guest post creates an identity for this site in the reader’s browser. Clearing site data removes it. Published comments stay public.</p></li>
           <li><h3>The relay</h3><p>The browser talks directly to a Nostr relay. As long as the site and relay stay online, the discussion can continue with your computer off.</p></li>
         </ol>
       </div>

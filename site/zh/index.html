@@ -68,13 +68,13 @@
           <pre tabindex="0" dir="ltr"><code id="source">&lt;script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer&gt;&lt;/script&gt;</code></pre>
         </div>
         <p id="notice" role="status"></p>
-        <p class="note">使用 Microsoft Store 版 KinPage（邻页）0.3.0？启用 Nostr 评论插件，在站点设置中开启评论并重新发布。KinPage 会自动带上本地脚本，无需再粘贴代码。</p>
+        <p class="note">KinPage（邻页）随站发布本地脚本。商店版 0.3.0 发布的页面仍需签名器。要启用访客留言，请使用内置 KinTalk-kit 1.1 或更新版本的邻页重新发布。</p>
       </div>
     </section>
     <section class="wrap demo" aria-label="在线体验">
       <details id="demo">
         <summary>体验真实评论区</summary>
-        <p>这里会加载 kintalk.eachroot.com 上的公开讨论，任何人都能阅读。要留言或回复，请在支持 <a href="https://github.com/nostr-protocol/nips/blob/master/07.md">NIP-07</a> 的浏览器签名器中核对并确认。请勿在页面输入私钥。</p>
+        <p>这里会加载 kintalk.eachroot.com 上的公开讨论。无需注册或安装扩展，即可以访客身份留言和回复。也可选择自己的 <a href="https://github.com/nostr-protocol/nips/blob/master/07.md">Nostr 签名器</a>。请勿在页面输入私钥。</p>
         <p id="demo-state" role="status"></p>
         <button type="button" id="retry" class="button" hidden>重新加载</button>
         <noscript><p>请启用 JavaScript 加载组件。</p></noscript>
@@ -87,7 +87,7 @@
         <h2>文章和讨论，分别在哪里？</h2>
         <ol class="flow">
           <li><h3>你的文章</h3><p>文章依旧托管在你的网站。KinTalk-kit 按文章的规范网址找到对应的讨论。</p></li>
-          <li><h3>你的读者</h3><p>读者无需登录即可阅读，用 Nostr 浏览器扩展签名后就能留言和回复。站点无需管理账号和密码。</p></li>
+          <li><h3>你的读者</h3><p>仅阅读不会创建身份。首次以访客身份发言时，浏览器会为本站保存身份。清除站点数据会失去该身份，已经发出的评论仍公开可见。</p></li>
           <li><h3>评论中继</h3><p>浏览器直接连接 Nostr 中继。只要站点和中继保持在线，关掉自己的电脑后，读者仍可继续讨论。</p></li>
         </ol>
       </div>

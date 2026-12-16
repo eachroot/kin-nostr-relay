@@ -6,7 +6,7 @@
 
 1. Enable the "Nostr Comments" plugin in KinPage's Plugin Manager, then enable comments in site settings and enter the verified `wss://` URL.
 2. For new sites, choose a stable HTTPS comment root URL. For existing sites switching relays, keep the original root URL and article IDs.
-3. Republish the site, close KinPage, and use two readers' NIP-07 signers on the public HTTPS article page to post a comment and a reply. Open the article in a new session to verify both appear in the same thread.
+3. Republish with a KinPage build containing KinTalk-kit 1.1 or later. Close KinPage. On an HTTPS test article, post as a guest and reply from a separate browser using a guest or NIP-07 signer. Previously published pages keep their bundled script until you republish. Open the article in a new session to verify both appear in the same thread.
 4. Reopen KinPage to sync the inbox, approve and archive the comments, republish, and verify the static comments.
 
 ## 2. Replaying from a Trial Archive

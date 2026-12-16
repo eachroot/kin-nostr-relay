@@ -12,6 +12,8 @@ KinPage Sync       ── WSS ──┘                                  └─�
 
 ## Add comments to a static site
 
+Readers can post public comments and replies as guests without an account or extension. A guest identity is stored in that browser for the current site. Clearing site data loses the identity. Readers can also select an existing Nostr signer. [Guest identity and privacy](https://docs.eachroot.org/kintalk/threads.html)
+
 Place this line after the article in your HTTPS page template. [Try KinTalk](https://kintalk.eachroot.org/#demo) or [build it from source](https://github.com/eachroot/kintalk-kit).
 
 ```html

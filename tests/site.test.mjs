@@ -77,6 +77,8 @@ for (const [lang, prefix] of [["en", ""], ["zh-CN", "zh/"]]) {
     assert.ok(html.includes('id="source">&lt;script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer&gt;&lt;/script&gt;</code>'));
     assert.doesNotMatch(html, /<script[^>]+src="https?:/);
     assert.ok(html.includes("https://github.com/eachroot/kintalk-kit"));
+    assert.ok(html.includes(prefix ? "访客" : "guest"));
+    assert.ok(html.includes("KinTalk-kit 1.1"));
   });
 }
 
@@ -90,5 +92,8 @@ test("both languages use the same existing demo thread and relay", () => {
 test("the hosted kit recognizes the KinTalk article panel and uses the official relay", () => {
   const bundle = readFileSync(new URL("../deploy/v1/comments.js", import.meta.url), "utf8");
   assert.ok(bundle.includes("[data-kintalk-comments]"));
+  assert.ok(bundle.includes("data-identity"));
+  assert.ok(bundle.includes("kintalk-guest"));
+  assert.ok(bundle.includes("NIP-07"));
   assert.ok(bundle.includes("wss://kintalk.eachroot.com/"));
 });
