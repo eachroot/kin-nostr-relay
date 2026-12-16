@@ -2,7 +2,15 @@
 
 [English](../deployment.md) | **简体中文**
 
-[KinTalk 接入指南](https://kintalk.eachroot.org/zh/#guide) 介绍评论服务。公开的 Nostr 评论使用 `wss://kintalk.eachroot.com/`，站主也可以选择自己的中继。
+## KinTalk 域名规划
+
+[KinTalk 官网](https://kintalk.eachroot.org/zh/) 提供[接入指南](https://kintalk.eachroot.org/zh/#guide)和[在线演示](https://kintalk.eachroot.org/zh/#demo)。请继续使用[现行接入代码](../../README.zh-CN.md#静态网站接入)和下文的部署命令。
+
+- 中英文演示共用固定讨论标识。
+- 托管脚本使用 `https://cdn.eachroot.com/kintalk/v1/comments.js`，设置内容安全策略的站点应允许此来源。
+- 评论中继为 `wss://kintalk.eachroot.com/`。
+
+NIP-11 继续使用带 `Accept: application/nostr+json` 的 `https://kintalk.eachroot.com/` 请求，WebSocket 继续使用 `wss://kintalk.eachroot.com/`。如果为浏览器访问设置跳转，先分流两类协议请求。切换时分别验证网页、脚本、NIP-11 响应和 WebSocket 连接。
 
 ## 1. 主机、DNS 与防火墙准备
 
@@ -26,12 +34,14 @@ sudo certbot certonly --nginx -d kintalk.eachroot.com -d cdn.eachroot.com
 
 根据实际域名与证书路径调整 [deploy/nginx.conf](../../deploy/nginx.conf) 后装入 Nginx 的 `http` 块（注意不要覆盖已存在的虚拟主机配置）。
 
+如果服务器已加载 `kin-nostr-relay.conf`，请在原路径更新，下方安装命令也沿用原文件名。两个文件同时加载可能重复注册同一个虚拟主机及限流规则。
+
 浏览器访问根路径 `/` 时会看到[静态首页](../../deploy/index.html)。Nginx 将 [WebSocket 升级](https://nginx.org/en/docs/http/websocket.html) 和 NIP-11 请求转发给 strfry，覆盖 `X-Real-IP` 请求头，限制请求频率（`3r/s`、`burst=12`）与单 IP 并发连接数（`16`）。独立的 CDN 域名仅提供 `/kintalk/v1/comments.js`。官方中继将普通浏览器访问引导至产品官网。包括 `/metrics` 在内的其他路径均返回 `404`。
 
 ```bash
 sudo install -D -m 0644 deploy/index.html /var/www/comments/index.html
 sudo install -D -m 0644 deploy/v1/comments.js /var/www/comments/kintalk/v1/comments.js
-sudo install -m 0644 deploy/nginx.conf /etc/nginx/conf.d/kin-nostr-relay.conf
+sudo install -m 0644 deploy/nginx.conf /etc/nginx/conf.d/kintalk.conf
 sudo nginx -t && sudo systemctl reload nginx
 curl -fsSI -H 'Accept: text/html' https://kintalk.eachroot.com/
 curl -fsSI https://cdn.eachroot.com/kintalk/v1/comments.js

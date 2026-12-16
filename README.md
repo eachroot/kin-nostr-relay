@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-KinTalk is a self-hosted Nostr comment service for static websites, including [KinPage](https://github.com/eachroot/kinpage) sites. It runs on [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) and a custom Go write policy. Once deployed on an always-on Linux host, reader browsers read and publish comments directly over WSS. Closing the KinPage app or the site owner's computer does not affect the relay, and articles remain hosted on their original site.
+KinTalk is the open-source Nostr comment relay in [EachRoot](https://github.com/eachroot). It serves [KinTalk-kit](https://github.com/eachroot/kintalk-kit) and other compatible clients on static websites. It runs on [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) and a custom Go write policy. Readers connect directly to the relay over WSS to read comments and post replies. Articles stay on the original site, and discussions remain available when the author's computer is offline.
 
 ```text
 Published Articles ── WSS ──┐
@@ -12,13 +12,15 @@ KinPage Sync       ── WSS ──┘                                  └─�
 
 ## Add comments to a static site
 
-Place this line after the article in your HTTPS page template. [Try the widget on the KinTalk website](https://kintalk.eachroot.org/#demo) or [build KinTalk-kit from source](https://github.com/eachroot/kintalk-kit).
+Place this line after the article in your HTTPS page template. [Try KinTalk](https://kintalk.eachroot.org/#demo) or [build it from source](https://github.com/eachroot/kintalk-kit).
 
 ```html
 <script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer></script>
 ```
 
-The widget connects to `wss://kintalk.eachroot.com/` by default. Set `data-relay` for a different relay. KinPage publishes its own local copy when the plugin and site comments are enabled. Skip the extra script on those pages.
+KinTalk-kit connects to `wss://kintalk.eachroot.com/` by default. Set `data-relay` for a different relay. When the plugin and site comments are enabled, KinPage publishes the script with the site. Those pages load it locally without a CDN or an extra script tag.
+
+[KinTalk deployment](docs/deployment.md#kintalk-domain-plan) covers the guide, versioned script, NIP-11 and the WebSocket relay.
 
 ## Key Features
 
@@ -39,7 +41,7 @@ docker compose up -d --build --wait
 curl -fsS -H 'Accept: application/nostr+json' http://127.0.0.1:7777/
 ```
 
-Verify the response includes `Kinpage Comments`. Before public exposure, edit `config/topics.txt` according to [Configuration & Topic Registry](docs/configuration.md).
+In the NIP-11 response, look for the default name `KinTalk` and the number `11` in `supported_nips`. The health check uses `supported_nips` so you can customize the relay name. Before public exposure, edit `config/topics.txt` according to [Configuration & Topic Registry](docs/configuration.md).
 
 ### 2. Local Verification
 

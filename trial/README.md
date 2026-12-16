@@ -1,12 +1,12 @@
-# 单篇文章试点中继
+# KinTalk 单篇文章试点
 
-这里保留 Kinpage 提交 `fe3a3c2` 的 `windows/testdata/nostr-trial-relay.mjs`，原项目的 [MIT 许可](LICENSE) 随附。正式自建流程见 [strfry 部署说明](../README.md)。
+试点 Worker 源自 KinPage 提交 `fe3a3c2` 的 `windows/testdata/nostr-trial-relay.mjs`，原项目的 [MIT 许可](LICENSE) 随附。正式自建流程见 [strfry 部署说明](../README.md)。
 
 一个 Worker 同时提供 Notebook 合成文章和 `/relay`，一个 SQLite Durable Object 持久化该文章的签名评论。试点只支持一个讨论串，最多 24 个连接，每个连接只保留一个订阅。最多保存 100 条评论，每个公钥最多 12 条。截止时间到达后，中继返回 HTTP 410，已存数据和静态页面仍然保留。测试结束后应单独清理测试资源。
 
 ## 准备快照
 
-在本目录使用 PowerShell、Node.js 22+ 和已能运行测试的 Kinpage Windows 仓库。仅传入自己生成的合成测试快照。打包器会把快照里的 `verify.js` 用作 Worker 代码，同时将网页脚本和两份 Noble 许可证随页面提供。
+准备 PowerShell、Node.js 22.4+ 和已能运行测试的 KinPage Windows 仓库。先在中继仓库根目录执行 `npm ci`，再进入 `trial/`。仅传入自己生成的合成测试快照。网页使用 KinTalk 的单文件脚本 `comments.js`，两份 Noble 许可证随页面提供。Worker 使用中继仓库锁定的 `@noble/curves` 验证签名。
 
 ```powershell
 $windows = Resolve-Path '../../planet-windows-open-source/windows'
@@ -28,7 +28,7 @@ npx --yes wrangler@4.155.0 deploy --dry-run
 
 ## 本机验收
 
-在仓库根目录执行一次 `npm ci` 安装探测器依赖。在本目录启动 Wrangler。
+在本目录启动 Wrangler。
 
 ```powershell
 npx --yes wrangler@4.155.0 dev --local --ip 127.0.0.1 --port 8787

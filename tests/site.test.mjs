@@ -20,7 +20,7 @@ test("the Pages artifact contains only public site files", () => {
   assert.deepEqual(filesUnder().sort(), [
     "assets/Inter-LICENSE.txt", "assets/InterVariable.woff2", "assets/eachroot.svg",
     "assets/icon.svg", "assets/landscape.svg", "assets/site.css", "assets/site.js",
-    "index.html", "robots.txt", "sitemap.xml", "zh/index.html",
+    "index.html", "robots.txt", "share.png", "sitemap.xml", "zh/index.html",
   ].sort());
   new Script(read("assets/site.js"));
   assert.ok(read("robots.txt").includes(origin + "sitemap.xml"));
@@ -29,6 +29,9 @@ test("the Pages artifact contains only public site files", () => {
 for (const [lang, prefix] of [["en", ""], ["zh-CN", "zh/"]]) {
   test(lang + " metadata, relative assets, navigation and primary action", () => {
     const html = read(prefix + "index.html");
+    assert.ok(!html.includes(String.fromCodePoint(0x2197)));
+    assert.ok(!html.includes("M6 18 18 6M6 6h12v12"));
+    assert.ok(html.includes('property="og:image" content="' + origin + 'share.png"'));
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.ok(html.includes(`rel="canonical" href="${origin + prefix}"`));
     assert.ok(read("sitemap.xml").includes(`<loc>${origin + prefix}</loc>`));

@@ -198,7 +198,7 @@ func (p *policy) decide(req request, now time.Time) decision {
 	p.counts[e.Pubkey]++
 	tags, ok := e.thread()
 	if !ok {
-		return reject("invalid: expected a Kinpage website comment")
+		return reject("invalid: expected a NIP-22 website comment")
 	}
 	if !p.registered.allows(tags["I"]) {
 		return reject("blocked: unregistered article")

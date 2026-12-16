@@ -1,8 +1,8 @@
-# KinTalk（邻语）
+# KinTalk（邻语）· Nostr 评论服务
 
 [English](README.md) | **简体中文**
 
-KinTalk 为 [KinPage](https://github.com/eachroot/kinpage) 和其他静态网站提供可自托管的 Nostr 评论服务。中继基于 [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) 与自定义 Go 写入策略构建。部署在常在线的 Linux 主机后，读者浏览器可通过 WSS 直接读写评论；关闭 KinPage 客户端或站长电脑均不影响中继运行，文章仍由原站点托管。
+KinTalk 是 [EachRoot（森邻）](https://github.com/eachroot) 的开源 Nostr 评论中继，为 [KinTalk-kit 网页组件](https://github.com/eachroot/kintalk-kit) 和其他兼容客户端提供服务。中继基于 [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) 与自定义 Go 写入策略构建。读者通过浏览器直接连接中继，使用 WSS 读取评论、留言和回复。文章仍由原站点托管，站长电脑关机后，读者也能继续参与讨论。
 
 ```text
 已发布文章页 ── WSS ──┐
@@ -12,13 +12,15 @@ KinPage 同步 ── WSS ──┘                                  └── G
 
 ## 静态网站接入
 
-将下面这行代码放在 HTTPS 文章模板正文之后。可查看[KinTalk 官网的在线示例](https://kintalk.eachroot.org/zh/#demo)和[KinTalk-kit 网页组件源码](https://github.com/eachroot/kintalk-kit)。
+将下面这行代码放在 HTTPS 文章模板正文之后。可查看[在线示例](https://kintalk.eachroot.org/zh/#demo)和[独立组件源码](https://github.com/eachroot/kintalk-kit)。
 
 ```html
 <script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer></script>
 ```
 
-组件默认连接 `wss://kintalk.eachroot.com/`，可用 `data-relay` 指定其他中继。KinPage 启用插件和站点评论后会随站点发布本地脚本，无需再插入上面的代码。
+KinTalk-kit 默认连接 `wss://kintalk.eachroot.com/`，可用 `data-relay` 指定其他中继。KinPage 启用插件和站点评论后，文章页从本站加载随站点发布的脚本。无需依赖公共 CDN，也无需再插入上面的代码。
+
+[KinTalk 部署说明](docs/zh-CN/deployment.md#kintalk-域名规划)介绍接入指南、托管脚本、NIP-11 与评论中继。
 
 ## 核心特性
 
@@ -39,7 +41,7 @@ docker compose up -d --build --wait
 curl -fsS -H 'Accept: application/nostr+json' http://127.0.0.1:7777/
 ```
 
-确认返回中包含 `Kinpage Comments`。公网启用前，请按 [文章登记表与配置说明](docs/zh-CN/configuration.md) 编辑 `config/topics.txt`。
+检查 NIP-11 响应中的默认名称 `KinTalk`，并确认 `supported_nips` 包含数字 `11`。容器根据 `supported_nips` 检查服务状态，自托管时可自定义中继名称。公网启用前，请按 [文章登记表与配置说明](docs/zh-CN/configuration.md) 编辑 `config/topics.txt`。
 
 ### 2. 本机验收
 
