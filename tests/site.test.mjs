@@ -19,14 +19,33 @@ function filesUnder(dir = "") {
 test("the Pages artifact contains only public site files", () => {
   assert.deepEqual(filesUnder().sort(), [
     "assets/Inter-LICENSE.txt", "assets/InterVariable.woff2", "assets/eachroot.svg",
-    "assets/icon.svg", "assets/landscape.svg", "assets/site.css", "assets/site.js",
-    "index.html", "robots.txt", "share.png", "sitemap.xml", "zh/index.html",
+    "assets/icon.svg", "assets/kintalk.svg", "assets/landscape.svg", "assets/site.css", "assets/site.js",
+    "apple-touch-icon.png", "favicon.ico", "index.html", "robots.txt", "share.png", "sitemap.xml", "zh/index.html",
   ].sort());
   new Script(read("assets/site.js"));
   assert.ok(read("robots.txt").includes(origin + "sitemap.xml"));
 });
 
+test("the standalone relay embeds the same symbol and small icon as the product site", () => {
+  const relay = readFileSync(new URL("../deploy/index.html", import.meta.url), "utf8");
+  const symbol = read("assets/kintalk.svg").match(/<path\b[^>]* d="([^"]+)"/)[1];
+  const small = read("assets/icon.svg").match(/<path\b[^>]* d="([^"]+)"/)[1];
+  const brand = relay.match(/<div class="brand">([\s\S]*?)<\/div>/)[1];
+  const favicon = relay.match(/href="data:image\/svg\+xml,([^"]+)"/)[1];
+  assert.ok(brand.includes(symbol));
+  assert.ok(decodeURIComponent(favicon).includes(small));
+});
+
 for (const [lang, prefix] of [["en", ""], ["zh-CN", "zh/"]]) {
+  test(lang + " header and browser icons use the KinTalk artwork", () => {
+    const html = read(prefix + "index.html");
+    const base = prefix ? "../" : "./";
+    assert.ok(html.includes(`<img src="${base}assets/kintalk.svg" alt="KinTalk"`));
+    assert.ok(html.includes(`rel="icon" href="${base}assets/icon.svg"`));
+    assert.ok(html.includes(`rel="icon" href="${base}favicon.ico"`));
+    assert.ok(html.includes(`rel="apple-touch-icon" href="${base}apple-touch-icon.png"`));
+  });
+
   test(lang + " metadata, relative assets, navigation and primary action", () => {
     const html = read(prefix + "index.html");
     assert.ok(html.includes(`href="https://docs.eachroot.org/${prefix}kintalk/embed.html"`));

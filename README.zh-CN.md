@@ -1,4 +1,4 @@
-# KinTalk（邻语）· Nostr 评论服务
+# <img src="site/assets/icon.svg" width="32" height="32" alt=""> KinTalk（邻语）· Nostr 评论服务
 
 [English](README.md) | **简体中文**
 

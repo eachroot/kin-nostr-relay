@@ -1,4 +1,4 @@
-# KinTalk
+# <img src="site/assets/icon.svg" width="32" height="32" alt=""> KinTalk
 
 **English** | [简体中文](README.zh-CN.md)
 
