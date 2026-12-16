@@ -66,3 +66,9 @@ test("both languages use the same existing demo thread and relay", () => {
   assert.ok(client.includes("wss://kintalk.eachroot.com/"));
   assert.ok(client.includes("https://cdn.eachroot.com/kintalk/v1/comments.js"));
 });
+
+test("the hosted kit recognizes the KinTalk article panel and uses the official relay", () => {
+  const bundle = readFileSync(new URL("../deploy/v1/comments.js", import.meta.url), "utf8");
+  assert.ok(bundle.includes("[data-kintalk-comments]"));
+  assert.ok(bundle.includes("wss://kintalk.eachroot.com/"));
+});
