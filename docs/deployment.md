@@ -2,7 +2,15 @@
 
 **English** | [简体中文](zh-CN/deployment.md)
 
-The [KinTalk product page](https://kintalk.eachroot.org/) introduces the service. Use `wss://kintalk.eachroot.com/` for public Nostr events or configure your own relay.
+## KinTalk domain plan
+
+The [KinTalk website](https://kintalk.eachroot.org/) includes a [setup guide](https://kintalk.eachroot.org/#guide) and a [live demo](https://kintalk.eachroot.org/#demo). Use the [current embed code](../README.md#add-comments-to-a-static-site) and deployment commands below.
+
+- The demo uses a stable discussion identifier across languages.
+- Embed `https://cdn.eachroot.com/kintalk/v1/comments.js` and update the script policy if needed.
+- The relay runs at `wss://kintalk.eachroot.com/`.
+
+Keep NIP-11 at `https://kintalk.eachroot.com/` with `Accept: application/nostr+json` and WebSocket traffic at `wss://kintalk.eachroot.com/`. If you redirect browser visits to the guide, handle protocol requests first. Test both requests separately from the HTML page and JS file.
 
 ## 1. Host, DNS & Firewall
 
@@ -26,12 +34,14 @@ If only port `443` is open, use DNS-01 validation and ensure renewal hooks reloa
 
 Adjust [deploy/nginx.conf](../deploy/nginx.conf) with your domain and certificate paths, then include it inside Nginx's `http` block (without overwriting existing virtual hosts).
 
+If the server already loads `kin-nostr-relay.conf`, update that file in place and use its existing path in the command below. Loading both filenames can register the same host and rate limits twice.
+
 The root path serves [the homepage](../deploy/index.html) to browsers and forwards [WebSocket upgrades](https://nginx.org/en/docs/http/websocket.html) and NIP-11 requests to strfry. Nginx sets `X-Real-IP` and limits requests to 3 per second with a burst of 12 and 16 concurrent connections per IP. The separate CDN host serves only `/kintalk/v1/comments.js`. The official relay directs browser visits to the product site. Other paths, including `/metrics`, return `404`.
 
 ```bash
 sudo install -D -m 0644 deploy/index.html /var/www/comments/index.html
 sudo install -D -m 0644 deploy/v1/comments.js /var/www/comments/kintalk/v1/comments.js
-sudo install -m 0644 deploy/nginx.conf /etc/nginx/conf.d/kin-nostr-relay.conf
+sudo install -m 0644 deploy/nginx.conf /etc/nginx/conf.d/kintalk.conf
 sudo nginx -t && sudo systemctl reload nginx
 curl -fsSI -H 'Accept: text/html' https://kintalk.eachroot.com/
 curl -fsSI https://cdn.eachroot.com/kintalk/v1/comments.js

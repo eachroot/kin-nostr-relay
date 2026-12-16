@@ -17,7 +17,12 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- --header='Accept: application/nostr+json' http://127.0.0.1:7777/ | grep -q 'Kinpage Comments'"]
+      test:
+        - CMD-SHELL
+        - >-
+          wget -qO- --header='Accept: application/nostr+json' http://127.0.0.1:7777/
+          | tr -d '[:space:]'
+          | grep -Eq '"supported_nips":\[([0-9]+,)*11(,[0-9]+)*\]'
       interval: 20s
       start_period: 5s
       timeout: 4s

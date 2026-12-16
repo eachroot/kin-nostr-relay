@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf6">
-  <meta name="description" content="为博客、静态网站和内容平台接入基于 Nostr 的去中心化评论。读者用自己的密钥签名，网站可选择或自建评论中继。">
-  <title>KinTalk · Nostr 评论中继</title>
+  <meta name="description" content="KinTalk（邻语）为静态网站提供基于 Nostr 的去中心化评论。读者用自己的密钥签名，站长可用 KinTalk-kit 接入公共中继或自建中继。">
+  <title>KinTalk（邻语）· 去中心化评论系统</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='4' width='23' height='16' rx='4' fill='%23213429'/%3E%3Crect x='9' y='12' width='22' height='16' rx='4' fill='%2353785e' stroke='%23fafaf6' stroke-width='2'/%3E%3C/svg%3E">
   <style>
     :root { --paper:#fafaf6; --ink:#172e27; --muted:#53655d; --green:#255c47; --line:#d8dfd6; --mono:ui-monospace,Consolas,monospace; }
@@ -64,7 +64,7 @@
     #reload { text-decoration:underline; text-underline-offset:4px }
     #reload[hidden] { display:none }
     footer { border-top:1px solid var(--line); padding:18px 0 24px; color:var(--muted); font-size:14px }
-    footer nav { gap:20px }
+    footer nav { flex-wrap:wrap; gap:0 20px }
     @media (max-width:1000px) {
       .hero { grid-template-columns:54% 46%; min-height:410px }
       .lead { font-size:16px }
@@ -92,7 +92,7 @@
       .snippet code { font-size:14px }
       .notes pre { padding:12px; font-size:13px }
       footer { flex-wrap:wrap; gap:0 12px; font-size:13px }
-      footer nav { font-size:13px; gap:14px }
+      footer nav { font-size:13px; gap:0 14px }
     }
     @media (max-width:420px) {
       nav { gap:12px }
@@ -116,9 +116,7 @@
     </div>
     <nav aria-label="导航" data-label="Navigation">
       <a href="#guide" data-en="Setup">接入指南</a>
-      <a href="https://github.com/eachroot/kintalk">GitHub
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
-      </a>
+      <a href="https://github.com/eachroot/kintalk-kit">KinTalk-kit</a>
       <button type="button" id="lang" lang="en">English</button>
     </nav>
   </header>
@@ -132,7 +130,7 @@
           </button>
         </div>
         <h1 id="title" data-en="Decentralized comments">去中心化评论系统</h1>
-        <p class="lead" data-en="Readers can comment across sites with one Nostr identity. Anyone can verify their signatures. Site owners can store comments on a public relay or run their own.">读者用同一个 Nostr 身份在不同网站留言和回复，无需重复注册。每条评论都带有可验证的签名。站长可以将评论保存在公共中继，也可以自建中继。</p>
+        <p class="lead" data-en="KinTalk lets readers comment across sites with one Nostr identity. Anyone can verify their signatures. Add KinTalk-kit to a page and choose a public or self-hosted relay.">通过 KinTalk（邻语），读者可以用同一个 Nostr 身份在不同网站留言和回复。每条评论都有可验证的签名。站长嵌入 KinTalk-kit 组件后，可选择公共中继或自建中继。</p>
         <div class="address">
           <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
           <code id="endpoint">wss://kintalk.eachroot.com/</code>
@@ -274,12 +272,12 @@
     </section>
   </main>
   <footer>
-    <span data-en="Nostr Comment Relay">Nostr 评论中继</span>
+    <a href="https://github.com/eachroot" data-en="KinTalk by EachRoot">KinTalk（邻语）· EachRoot（森邻）</a>
     <nav aria-label="相关链接" data-label="Related links">
+      <a href="https://github.com/eachroot/kintalk">KinTalk</a>
       <a href="https://github.com/nostr-protocol/nips/blob/master/22.md">NIP-22</a>
       <a href="https://github.com/hoytech/strfry">strfry</a>
-      <a href="https://github.com/eachroot/kintalk-kit">KinTalk-kit</a>
-      <a href="https://github.com/eachroot/kinpage/blob/main/windows/docs/decentralized-comments.md#内置插件首版" data-en="KinPage example ↗">KinPage 接入示例 ↗</a>
+      <a href="https://github.com/eachroot/kinpage/blob/main/windows/docs/decentralized-comments.md#内置插件首版" data-en="KinPage example">KinPage 接入示例</a>
     </nav>
   </footer>
   <script>
@@ -398,11 +396,11 @@
         el.dataset.labelZh ??= el.getAttribute("aria-label");
         el.setAttribute("aria-label", english ? el.dataset.label : el.dataset.labelZh);
       });
-      document.title = "KinTalk" + (english ? " · Nostr Comment Relay" : " · Nostr 评论中继");
+      document.title = (english ? "KinTalk" : "KinTalk（邻语）") + " · " + byId("title").textContent;
       const description = document.querySelector('meta[name="description"]');
       description.dataset.zh ??= description.content;
       description.content = english
-        ? "Decentralized Nostr comments for blogs, static sites and publishing platforms. Readers sign with their own keys. Websites can choose a relay or run their own."
+        ? "KinTalk brings decentralized Nostr comments to static websites. Readers sign with their own keys. Embed KinTalk-kit and choose a public or self-hosted relay."
         : description.dataset.zh;
       byId("lang").textContent = english ? "简体中文" : "English";
       byId("lang").lang = english ? "zh-CN" : "en";

@@ -2,7 +2,7 @@
 
 **English** | [简体中文](zh-CN/protocol.md)
 
-This release implements the [NIP-22](https://github.com/nostr-protocol/nips/blob/master/22.md) web comment subset used by KinPage, designed for small-scale single-node operation.
+KinTalk implements the [NIP-22](https://github.com/nostr-protocol/nips/blob/master/22.md) web comment subset used by KinTalk-kit and KinPage. It is designed for small, single-node deployments.
 
 ## 1. Event & Tag Validation
 

@@ -20,7 +20,7 @@ function sign(topic, relay, parent, kind = 1111) {
   else tags.push(["i", topic], ["k", "web"]);
   const event = {
     pubkey: hex(publicKey), created_at: Math.floor(Date.now() / 1000), kind, tags,
-    content: parent ? "Kinpage 中继验收 · 回复" : "Kinpage 中继验收 · 留言",
+    content: parent ? "KinTalk 中继验收 · 回复" : "KinTalk 中继验收 · 留言",
   };
   const digest = hash(event);
   return { ...event, id: hex(digest), sig: hex(schnorr.sign(digest, secretKey)) };
@@ -155,7 +155,7 @@ export async function writeProbe(relay, topic, Socket = WebSocket, allSites = fa
   return pair;
 }
 
-// Move a small, already public Kinpage archive through the normal write
+// Move a small, already public KinPage archive through the normal write
 // policy. Keep the exact original event, even the relay hint in the e tag.
 export async function replay(relay, topic, events, Socket = WebSocket) {
   checkTopic(topic);

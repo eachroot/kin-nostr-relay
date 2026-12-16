@@ -1,7 +1,7 @@
 // Isolated trial relay and static snapshot host. snapshot.mjs is generated
 // from the test publication, not from a user's library.
 import { DurableObject } from "cloudflare:workers";
-import "./generated/verify.js";
+import { schnorr } from "@noble/curves/secp256k1.js";
 import { assets, topic, origin, expiresAt } from "./generated/snapshot.mjs";
 
 const key = /^[0-9a-f]{64}$/;
@@ -26,7 +26,7 @@ async function valid(event) {
   const serialized = JSON.stringify([0, event.pubkey, event.created_at, event.kind, event.tags, event.content]);
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(serialized)));
   if (Array.from(hash, (byte) => byte.toString(16).padStart(2, "0")).join("") !== event.id) return false;
-  return globalThis.kinpageNostrVerify(hex(event.sig), hash, hex(event.pubkey));
+  return schnorr.verify(hex(event.sig), hash, hex(event.pubkey));
 }
 
 export class TrialRelay extends DurableObject {
@@ -116,7 +116,7 @@ export default {
       if (request.headers.get("Upgrade")?.toLowerCase() === "websocket") {
         return env.RELAY.getByName(topic).fetch(request);
       }
-      return Response.json({ name: "Kinpage Nostr trial", supported_nips: [1, 11] }, {
+      return Response.json({ name: "KinTalk Trial", supported_nips: [1, 11] }, {
         headers: { "Content-Type": "application/nostr+json" },
       });
     }

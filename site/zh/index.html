@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KinTalk 邻语 · 静态网站评论</title>
+  <meta property="og:image" content="https://kintalk.eachroot.org/share.png">
   <meta name="description" content="用一行 HTML 为静态网站添加留言和回复。试用 KinTalk-kit 网页组件，阅读公开讨论，或自建 Nostr 评论中继。">
   <meta name="theme-color" content="#fcfbf6">
   <link rel="canonical" href="https://kintalk.eachroot.org/zh/">
@@ -31,7 +32,7 @@
       </nav>
       <div class="tools">
         <a id="language" href="../" lang="en" hreflang="en"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg> English</a>
-        <a class="github" href="https://github.com/eachroot/kintalk">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a class="github" href="https://github.com/eachroot/kintalk">GitHub</a>
         <button type="button" id="menu" hidden aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
@@ -54,7 +55,7 @@
         <p class="eyebrow">01 / 接入指南</p>
         <h2>一行代码接入</h2>
         <p>把这行脚本放在 HTTPS 文章模板的正文下方，每页只加一次。发布后打开文章，滚动到底部即可看到评论区。</p>
-        <a class="out" href="https://github.com/eachroot/kintalk-kit">KinTalk-kit 组件文档 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a class="out" href="https://github.com/eachroot/kintalk-kit">KinTalk-kit 组件文档</a>
       </div>
       <div>
         <div class="snippet">
@@ -62,7 +63,7 @@
           <pre tabindex="0" dir="ltr"><code id="source">&lt;script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer&gt;&lt;/script&gt;</code></pre>
         </div>
         <p id="notice" role="status"></p>
-        <p class="note">使用 KinPage（邻页）？启用 Nostr 评论插件，在站点设置中开启评论并重新发布。KinPage 会自动带上本地脚本，无需再粘贴代码。</p>
+        <p class="note">使用 Microsoft Store 版 KinPage（邻页）0.3.0？启用 Nostr 评论插件，在站点设置中开启评论并重新发布。KinPage 会自动带上本地脚本，无需再粘贴代码。</p>
       </div>
     </section>
     <section class="wrap demo" aria-label="在线体验">
@@ -106,7 +107,7 @@
         </details>
         <details>
           <summary>可以自建评论中继吗？</summary>
-          <p>可以。默认中继是 <code>wss://kintalk.eachroot.com/</code>。通过脚本的 <code>data-relay</code> 属性可以指定兼容的 NIP-22 中继。<a class="out" href="https://github.com/eachroot/kintalk/blob/main/docs/zh-CN/deployment.md">部署指南 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p>
+          <p>可以。默认中继是 <code>wss://kintalk.eachroot.com/</code>。通过脚本的 <code>data-relay</code> 属性可以指定兼容的 NIP-22 中继。<a class="out" href="https://github.com/eachroot/kintalk/blob/main/docs/zh-CN/deployment.md">部署指南</a></p>
         </details>
       </div>
     </section>
@@ -119,7 +120,7 @@
       <a href="#top">KinTalk</a>
       <a href="https://kinlink.eachroot.org/zh/">KinLink</a>
     </nav>
-    <a class="out" href="https://github.com/eachroot/kintalk">查看源码 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a class="out" href="https://github.com/eachroot/kintalk">查看源码</a>
   </footer>
 </body>
 </html>
