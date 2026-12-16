@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 923 256" width="923" height="256" role="img" aria-label="KinTalk" fill-rule="evenodd">
+  <title>KinTalk horizontal</title>
+  <path fill="#173D32" transform="translate(16 26) scale(0.86)" d="M104 20H152A88 88 0 0 1 240 108V116A88 88 0 0 1 152 204H112L32 236L46.34 182.48A88 88 0 0 1 16 116V108A88 88 0 0 1 104 20ZM64 64V96H108V172L148 156V96H192V64Z"/>
+  <g fill="#122F25" transform="translate(260 53) scale(1.54)">
+    <path transform="translate(0 0)" d="M0 0H16V96H0ZM16 42L48 0H67L32 45L68 96H48L16 50Z"/>
+    <path transform="translate(76 0)" d="M0 12A8 8 0 1 1 16 12A8 8 0 1 1 0 12ZM0 32H16V96H0Z"/>
+    <path transform="translate(108 0)" d="M0 96V32H16V39Q24 30 36 30Q64 30 64 59V96H48V61Q48 44 33 44Q16 44 16 62V96Z"/>
+    <path transform="translate(181 0)" d="M0 0H74V15H45V96H29V15H0Z"/>
+    <path transform="translate(244 0)" d="M64 32V96H48V89Q40 98 29 98C11 98 0 85 0 64S12 30 30 30Q42 30 48 38V32ZM48 64C48 51 42 44 32 44S16 51 16 64S22 84 32 84S48 77 48 64Z"/>
+    <path transform="translate(324 0)" d="M0 0H16V96H0Z"/>
+    <path transform="translate(356 0)" d="M0 0H16V57L41 32H61L33 60L64 96H44L22 70L16 76V96H0Z"/>
+  </g>
+</svg>

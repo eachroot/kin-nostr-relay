@@ -39,7 +39,7 @@ header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-
 .bar, footer { justify-content: space-between; font-weight: 550; font-size: .9rem; gap: 25px; }
 .bar { min-height: 77px; }
 .bar a, footer a, .button { text-decoration: none; }
-.brand { gap: 9px; font-size: 1.53rem; font-weight: 785; letter-spacing: -.055em; }
+.brand img { width: 134px; height: auto; }
 nav { gap: clamp(20px, 3vw, 40px); }
 .tools { gap: 22px; }
 .tools a, .out { gap: 6px; }
@@ -160,8 +160,7 @@ footer { padding-block: 36px; }
   footer nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
 }
 @media (max-width: 460px) {
-  .brand { font-size: 1.29rem; gap: 6px; }
-  .brand img { width: 28px; height: 28px; }
+  .brand img { width: 112px; }
   .tools { font-size: .84rem; gap: 11px; }
   .tools .github svg, #language svg { display: none; }
   .actions .button { font-size: .875rem; gap: 5px; min-height: 48px; }

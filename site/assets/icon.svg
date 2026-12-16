@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 208 208">
-  <path fill="#173d32" d="M56 32H160A24 24 0 0 1 184 56V76H96A16 16 0 0 0 80 92V144H56A24 24 0 0 1 32 120V56A24 24 0 0 1 56 32Z"/>
-  <path fill="#537c60" d="M56 32H160A24 24 0 0 1 184 56V76H96A16 16 0 0 0 80 92V144H56A24 24 0 0 1 32 120V56A24 24 0 0 1 56 32Z" transform="rotate(180 128 128)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="KinTalk" fill-rule="evenodd">
+  <title>KinTalk favicon</title>
+  <style>@media (prefers-color-scheme: dark) { path { fill: #FFFFFF } }</style>
+  <path fill="#173D32" d="M104 16H152A88 88 0 0 1 240 104V120A88 88 0 0 1 152 208H112L32 240L46.34 186.48A88 88 0 0 1 16 120V104A88 88 0 0 1 104 16ZM64 64V96H112V176L144 163.2V96H192V64Z"/>
 </svg>
