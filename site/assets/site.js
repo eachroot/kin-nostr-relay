@@ -63,11 +63,12 @@ function loadComments() {
   statusText.textContent = zh ? "正在加载评论…" : "Loading comments…";
   retry.hidden = true;
   const script = document.createElement("script");
-  script.src = "https://comments.ethna.me/v1/comments.js";
+  script.src = "https://cdn.eachroot.com/kintalk/v1/comments.js";
   script.dataset.theme = "light";
   script.dataset.lang = document.documentElement.lang;
-  script.dataset.relay = "wss://comments.ethna.me/";
+  script.dataset.relay = "wss://kintalk.eachroot.com/";
   // Keep both languages on the original public demo thread.
+  // Stable thread identifier. The relay and script use separate service URLs.
   script.dataset.topic = "https://comments.ethna.me/69f57512-9393-41fe-b2a3-0546c4ca4f52/";
   script.onload = () => { statusText.textContent = ""; };
   script.onerror = () => {
