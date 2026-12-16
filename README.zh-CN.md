@@ -15,10 +15,10 @@ KinPage 同步 ── WSS ──┘                                  └── G
 将下面这行代码放在 HTTPS 文章模板正文之后。可查看[KinTalk 官网的在线示例](https://kintalk.eachroot.org/zh/#demo)和[KinTalk-kit 网页组件源码](https://github.com/eachroot/kintalk-kit)。
 
 ```html
-<script src="https://comments.ethna.me/v1/comments.js" defer></script>
+<script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer></script>
 ```
 
-组件默认连接 `wss://comments.ethna.me/`，可用 `data-relay` 指定其他中继。KinPage 启用插件和站点评论后会随站点发布本地脚本，无需再插入上面的代码。
+组件默认连接 `wss://kintalk.eachroot.com/`，可用 `data-relay` 指定其他中继。KinPage 启用插件和站点评论后会随站点发布本地脚本，无需再插入上面的代码。
 
 ## 核心特性
 

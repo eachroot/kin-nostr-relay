@@ -135,7 +135,7 @@
         <p class="lead" data-en="Readers can comment across sites with one Nostr identity. Anyone can verify their signatures. Site owners can store comments on a public relay or run their own.">读者用同一个 Nostr 身份在不同网站留言和回复，无需重复注册。每条评论都带有可验证的签名。站长可以将评论保存在公共中继，也可以自建中继。</p>
         <div class="address">
           <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
-          <code id="endpoint">wss://comments.ethna.me/</code>
+          <code id="endpoint">wss://kintalk.eachroot.com/</code>
           <button type="button" id="copy" class="copy">
             <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
             <span data-en="Copy">复制地址</span>
@@ -219,7 +219,7 @@
       <h2 id="setup" data-en="Add comments with one line of HTML">一行代码接入评论</h2>
       <p class="hint" data-en="Paste this line after the article in your template, inside the body. Publish over HTTPS and each article gets its own discussion.">把下面这行代码放进文章模板的 body 内，紧接在正文之后。通过 HTTPS 发布，每篇文章就有了独立的评论区。</p>
       <div class="address snippet">
-        <code id="embed" dir="ltr">&lt;script src="https://comments.ethna.me/v1/comments.js" defer&gt;&lt;/script&gt;</code>
+        <code id="embed" dir="ltr">&lt;script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer&gt;&lt;/script&gt;</code>
         <button type="button" class="copy" id="copy-code">
           <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
           <span data-en="Copy code">复制代码</span>
@@ -245,8 +245,8 @@
           <div class="notes">
             <p data-en="By default, the widget appears at the script, follows the system theme and uses the page language. To choose a different spot, place the empty container there. Include only the settings you want to change.">默认在脚本位置显示评论，主题跟随系统，语言跟随网页。如需调整位置，把示例中的空容器放到目标位置。脚本仅需填写想修改的选项。</p>
             <pre><code>&lt;div id="nostr-comments"&gt;&lt;/div&gt;
-&lt;script src="https://comments.ethna.me/v1/comments.js"
-  data-relay="wss://comments.ethna.me/"
+&lt;script src="https://cdn.eachroot.com/kintalk/v1/comments.js"
+  data-relay="wss://kintalk.eachroot.com/"
   data-theme="light"
   data-lang="<span data-en="en">zh-CN</span>" defer&gt;&lt;/script&gt;</code></pre>
             <p data-en="Set data-theme to auto, light or dark. Set data-lang to zh-CN or en. To use another compatible relay, replace data-relay with its wss:// address.">data-theme 可选 auto、light 或 dark，data-lang 可选 zh-CN 或 en。使用其他兼容中继时，将 data-relay 换成它的 wss:// 地址。</p>
@@ -263,7 +263,7 @@
           <summary data-en="Host the script on your own site">在自己的网站托管脚本</summary>
           <div class="notes">
             <p>
-              <a href="/v1/comments.js" download="comments.js" data-en="Download comments.js">下载 comments.js</a>
+              <a href="https://cdn.eachroot.com/kintalk/v1/comments.js" download="comments.js" data-en="Download comments.js">下载 comments.js</a>
               <span data-en="and place it in your site’s /assets/ directory. Use this line instead of the hosted script.">并放在站点的 /assets/ 目录中。用下面这行代码替换上方的在线脚本。</span>
             </p>
             <pre><code>&lt;script src="/assets/comments.js" defer&gt;&lt;/script&gt;</code></pre>
@@ -368,9 +368,10 @@
       demoState = "loading";
       renderDemoStatus();
       const script = document.createElement("script");
-      script.src = "/v1/comments.js";
+      script.src = "https://cdn.eachroot.com/kintalk/v1/comments.js";
       script.dataset.relay = relay;
       script.dataset.theme = "light";
+      // Stable thread identifier. The relay and script use separate service URLs.
       script.dataset.topic = "https://comments.ethna.me/69f57512-9393-41fe-b2a3-0546c4ca4f52/";
       script.onload = () => {
         demoState = "ready";

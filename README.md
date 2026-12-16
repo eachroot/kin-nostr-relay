@@ -15,10 +15,10 @@ KinPage Sync       ── WSS ──┘                                  └─�
 Place this line after the article in your HTTPS page template. [Try the widget on the KinTalk website](https://kintalk.eachroot.org/#demo) or [build KinTalk-kit from source](https://github.com/eachroot/kintalk-kit).
 
 ```html
-<script src="https://comments.ethna.me/v1/comments.js" defer></script>
+<script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer></script>
 ```
 
-The widget connects to `wss://comments.ethna.me/` by default. Set `data-relay` for a different relay. KinPage publishes its own local copy when the plugin and site comments are enabled. Skip the extra script on those pages.
+The widget connects to `wss://kintalk.eachroot.com/` by default. Set `data-relay` for a different relay. KinPage publishes its own local copy when the plugin and site comments are enabled. Skip the extra script on those pages.
 
 ## Key Features
 

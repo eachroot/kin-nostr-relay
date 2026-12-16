@@ -51,7 +51,7 @@ for (const [lang, prefix] of [["en", ""], ["zh-CN", "zh/"]]) {
       }
     }
     assert.ok(html.includes(`id="language" href="${prefix ? "../" : "./zh/"}"`));
-    assert.ok(html.includes('id="source">&lt;script src="https://comments.ethna.me/v1/comments.js" defer&gt;&lt;/script&gt;</code>'));
+    assert.ok(html.includes('id="source">&lt;script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer&gt;&lt;/script&gt;</code>'));
     assert.doesNotMatch(html, /<script[^>]+src="https?:/);
     assert.ok(html.includes("https://github.com/eachroot/kintalk-kit"));
   });
@@ -60,6 +60,6 @@ for (const [lang, prefix] of [["en", ""], ["zh-CN", "zh/"]]) {
 test("both languages use the same existing demo thread and relay", () => {
   const client = read("assets/site.js");
   assert.ok(client.includes("https://comments.ethna.me/69f57512-9393-41fe-b2a3-0546c4ca4f52/"));
-  assert.ok(client.includes("wss://comments.ethna.me/"));
-  assert.ok(client.includes("https://comments.ethna.me/v1/comments.js"));
+  assert.ok(client.includes("wss://kintalk.eachroot.com/"));
+  assert.ok(client.includes("https://cdn.eachroot.com/kintalk/v1/comments.js"));
 });
