@@ -39,6 +39,8 @@ Open a published article in a new window. You should see **one discussion below 
 
 Run KinTalk if you want to store the discussion yourself and decide which articles can receive comments. The widget can use your relay even if you load the script from the public CDN.
 
+<a name="1-initialize-the-registry--start"></a>
+
 ### 1. Start a local relay
 
 On a Linux host with [Docker Engine and Compose v2](https://docs.docker.com/engine/install/ubuntu/), run these commands from the repository root. The build needs access to GitHub, Docker Hub and Alpine package repositories.
@@ -51,6 +53,8 @@ curl -fsS -H 'Accept: application/nostr+json' http://127.0.0.1:7777/
 ```
 
 The NIP-11 response should include `11` in `supported_nips`. The default name is `KinTalk`. The health check uses `supported_nips`, so you can change the name.
+
+<a name="2-local-verification"></a>
 
 ### 2. Verify a test discussion
 
@@ -72,12 +76,25 @@ The write probe checks live delivery and policy enforcement. After the restart, 
 2. [Configure HTTPS and WebSockets](docs/deployment.md) and verify the public endpoint. The [domain plan](docs/deployment.md#kintalk-domain-plan) separates the website, versioned script, NIP-11 endpoint and relay.
 3. Set the widget’s `data-relay` or the KinPage site relay to your `wss://` URL. Keep the original article IDs when moving a site. Changing relays does not copy old messages. [Migration and rollback](docs/kinpage-migration.md)
 
+<a name="key-features"></a>
+
 ## How the relay works
 
-Readers and KinPage connect over WSS. [Nginx](deploy/nginx.conf) forwards requests to [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) on `127.0.0.1:7777`. The relay stores events in an LMDB volume. It runs independently of KinPage, IPFS, Node.js and Cloudflare. Readers sign locally and keep their private keys.
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/relay-mobile.svg">
+    <img src="docs/assets/relay.svg" alt="KinTalk-kit and KinPage connect over WSS to Nginx on port 443. Nginx forwards to strfry, which calls the Go write policy and stores accepted comments in LMDB.">
+  </picture>
+</p>
+
+KinTalk-kit and KinPage connect over WSS to [Nginx](deploy/nginx.conf) on port `443`. Nginx forwards requests to [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) on `127.0.0.1:7777`. The relay stores events in an LMDB volume. It runs independently of KinPage, IPFS, Node.js and Cloudflare. Readers sign locally and keep their private keys.
+
+Other clients can also connect. To post comments or replies, send `kind:1111` events that follow the [NIP-22 web comment rules supported by KinTalk](docs/protocol.md).
 
 - **Write policy.** After strfry verifies a signature, the [Go policy](policy/main.go) at `/app/comment-policy` checks the article registry, NIP-22 tags, parent comments and in-memory rate limits.
 - **Container.** [Compose](compose.yaml) binds only to loopback, runs the relay as a non-root user with a read-only root filesystem and drops all Linux capabilities. The [Dockerfile](Dockerfile) pins the base image digests and strfry commit.
+
+<a name="documentation"></a>
 
 ## Operator guides
 
@@ -89,6 +106,8 @@ Readers and KinPage connect over WSS. [Nginx](deploy/nginx.conf) forwards reques
 | [Backup and upgrades](docs/operations.md) | `strfry export`, isolated `import` drills, upgrades and monitoring |
 | [Protocol and limits](docs/protocol.md) | Supported NIP-22 `kind:1111` events, UTC-minute limits and unsupported features |
 
+<a name="development--testing"></a>
+
 ## Development and tests
 
 ```bash
@@ -96,6 +115,8 @@ go test ./...
 go vet ./...
 npm ci && npm test
 ```
+
+<a name="license--acknowledgments"></a>
 
 ## Licenses and acknowledgments
 

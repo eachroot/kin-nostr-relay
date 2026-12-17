@@ -1,3 +1,5 @@
+<a name="-kintalk邻语-nostr-评论服务"></a>
+
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>
@@ -39,6 +41,8 @@
 
 如果想自己保存讨论、决定哪些文章可以接收留言，可以运行自己的邻语中继。即使脚本从公共 CDN 加载，组件也能连接到你的中继。
 
+<a name="1-初始化登记表并启动服务"></a>
+
 ### 1. 启动本地中继
 
 在装有 [Docker Engine 和 Compose v2](https://docs.docker.com/engine/install/ubuntu/) 的 Linux 主机上，进入仓库根目录运行以下命令。构建镜像时需要访问 GitHub、Docker Hub 和 Alpine 软件源。
@@ -51,6 +55,8 @@ curl -fsS -H 'Accept: application/nostr+json' http://127.0.0.1:7777/
 ```
 
 查看 NIP-11 响应，确认 `supported_nips` 包含数字 `11`。默认名称是 `KinTalk`。健康检查依据的是 `supported_nips`，可以自定义中继名称。
+
+<a name="2-本机验收"></a>
 
 ### 2. 验证测试文章的留言和回复
 
@@ -72,12 +78,25 @@ node tools/probe.mjs read ws://127.0.0.1:7777/ evidence.json
 2. [配置 HTTPS 和 WebSocket](docs/zh-CN/deployment.md)，验证公网入口。[域名规划](docs/zh-CN/deployment.md#kintalk-域名规划)列出了官网、托管脚本、NIP-11 查询和中继分别使用的地址。
 3. 把组件的 `data-relay` 或邻页站点设置中的中继地址改为自己的 `wss://` 地址。迁移时保留原文章标识。更换中继不会自动复制历史留言。[迁移与回滚](docs/zh-CN/kinpage-migration.md)
 
+<a name="核心特性"></a>
+
 ## 中继如何工作
 
-读者的浏览器和邻页通过 WSS 连接 [Nginx](deploy/nginx.conf)，由它转发到 `127.0.0.1:7777` 上的 [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402)。中继将事件保存在 LMDB 数据卷中。运行中继无需邻页、IPFS、Node.js 或 Cloudflare 账号。读者在本地签名，私钥由自己保管。
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/relay-mobile.svg">
+    <img src="docs/assets/relay.svg" alt="KinTalk-kit 和邻页通过 WSS 连接 Nginx 的 443 端口。Nginx 转发给 strfry，后者调用 Go 写入策略，把通过检查的评论存入 LMDB。">
+  </picture>
+</p>
+
+网页中的 KinTalk-kit 和邻页通过 WSS 连接 [Nginx](deploy/nginx.conf) 的 `443` 端口。Nginx 将请求转发到 `127.0.0.1:7777` 上的 [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402)。中继将事件保存在 LMDB 数据卷中。运行中继无需邻页、IPFS、Node.js 或 Cloudflare 账号。读者在本地签名，私钥由自己保管。
+
+其他客户端也可以接入。发送留言或回复时，请使用 `kind:1111` 事件，并遵循 KinTalk 支持的 [NIP-22 网页评论规则](docs/zh-CN/protocol.md)。
 
 - **写入策略**　strfry 完成验签后，调用 `/app/comment-policy` 执行 [Go 写入策略](policy/main.go)，检查文章登记规则、NIP-22 标签和父评论，并在内存中执行限流。
 - **容器配置**　[Compose](compose.yaml) 仅向宿主机回环地址映射端口，以非 root 用户运行中继，根文件系统只读，移除全部 Linux capabilities。[Dockerfile](Dockerfile) 固定基础镜像摘要与 strfry 提交。
+
+<a name="文档导航"></a>
 
 ## 运维指南
 

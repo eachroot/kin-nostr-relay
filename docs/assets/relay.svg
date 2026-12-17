@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 348" width="960" height="348" role="img" aria-labelledby="title">
+  <title id="title">KinTalk-kit + KinPage ↔ WSS ↔ Nginx ↔ strfry ↔ Go / LMDB</title>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#e6f2eb"/><stop offset=".66" stop-color="#fcf8e9"/><stop offset="1" stop-color="#ffe5bf"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="960" height="348" rx="19"/></clipPath>
+    <g id="fir" fill="#427c67"><path d="M0 0h4v-8h10v-4h-4v-4H7v-3h4v-4H8v-5H5v-6H4v-6H0v6h-1v6h-3v5h-3v4h4v3h-3v4h-4v4H0z"/></g>
+    <path id="cloud" fill="#ffffff" d="M0 0v-4h9v-6h7v-5h13v5h6v4h11v6z"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="348" fill="url(#sky)"/>
+    <circle cx="477" cy="76" r="33" fill="#ffb471"/>
+    <use href="#cloud" x="338" y="55"/><use href="#cloud" x="526" y="70"/><use href="#cloud" x="628" y="37"/>
+    <path d="M195 172L359 79L412 108L448 89L523 107L615 56L765 153V193H195Z" fill="#c4e1d2"/>
+    <path d="M190 221L321 90L399 138L520 114L553 126L703 84L799 179V247H190Z" fill="#a8cbbd"/>
+    <path fill="#396650" d="M413 32h4v3h4v-3h4v-3h3v5h-4v3h-8v-3h-3zM569 47h3v3h4v-3h4v4h-3v2h-6v-2h-2z"/>
+    <g transform="translate(0 304)">
+      <path d="M0 -53L221 -86L451 -17L624 -51L960 -111V20H0Z" fill="#a8cbbd"/>
+      <path d="M0 -21L259 -44L470 -9L691 -22L960 -51V10H0Z" fill="#73a692"/>
+      <rect width="960" height="44" fill="#b5dacb"/>
+      <g transform="translate(480 0)">
+        <path d="M-46 7H30M-21 15H56M-72 20H-34M-22 29H13" fill="none" stroke="#fcfbf6" stroke-width="3"/>
+        <use href="#fir" x="-188"/><use href="#fir" x="-164" y="9"/>
+        <use href="#fir" x="126" y="-8"/><use href="#fir" x="147"/><use href="#fir" x="183" y="6"/>
+        <path fill="#427c67" d="M-480 -18L-225 -8L-104 15L-69 44H-480ZM480 -29L231 -17L91 5L53 44H480Z"/>
+      </g>
+    </g>
+  </g>
+  <g fill="#27624d" stroke="#27624d" stroke-linejoin="round" stroke-width="3">
+    <path d="M205 90H243V258H205M243 174H296M446 174H512M697 174H735V90H770M735 174V258H770" fill="none"/>
+    <circle cx="243" cy="174" r="5"/>
+    <circle cx="735" cy="174" r="5"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-weight="700" fill="#153c30" text-anchor="middle">
+    <text x="269" y="161" font-size="18">WSS</text>
+    <g transform="translate(28 37)">
+      <rect width="177" height="106" rx="14" y="4" fill="#254c3b" opacity=".17"/>
+      <rect width="177" height="106" rx="14" fill="#fffef8" stroke="#24543f" stroke-width="2"/>
+      <g transform="translate(64 16) scale(3)" fill="#173d32" shape-rendering="crispEdges">
+        <path d="M1 2H15V13H1Z" fill="#fffef8"/><path d="M1 2H15V5H1Z" fill="#ffc786"/>
+    <path d="M1 1H15V2H1ZM0 2H1V13H0ZM15 2H16V13H15ZM1 13H15V14H1ZM1 5H15V6H1ZM2 3H3V4H2ZM4 3H5V4H4Z"/>
+    <path fill="#376c54" d="M4 7H12V11H7V12H5V11H4Z"/><path fill="#fcfbf6" d="M6 8H10V9H6Z"/>
+      </g>
+      <text x="88" y="88" fill="#173d32" font-size="21">KinTalk-kit</text>
+    </g>
+    <g transform="translate(28 205)">
+      <rect width="177" height="106" rx="14" y="4" fill="#254c3b" opacity=".17"/>
+      <rect width="177" height="106" rx="14" fill="#fffef8" stroke="#24543f" stroke-width="2"/>
+      <g transform="translate(64 16) scale(3)" fill="#173d32" shape-rendering="crispEdges">
+        <path fill="#fffef8" d="M2 1H11V15H2Z"/>
+    <path d="M1 0H11V1H2V14H11V12H12V15H1ZM4 3H9V4H4ZM4 6H7V7H4ZM4 11H6V12H4Z"/>
+    <path d="M6 9H7V8H8V7H9V6H10V5H11V4H12V3H13V2H14V3H15V4H16V5H15V6H14V7H13V8H12V9H11V10H10V11H9V12H6Z"/>
+    <path fill="#ffb471" d="M7 10H8V9H9V8H10V7H11V6H12V5H13V4H14V5H13V6H12V7H11V8H10V9H9V10H8V11H7Z"/>
+      </g>
+      <text x="88" y="88" fill="#173d32" font-size="21">KinPage</text>
+    </g>
+    <g transform="translate(296 115)">
+      <rect width="150" height="118" rx="14" y="4" fill="#254c3b" opacity=".17"/>
+      <rect width="150" height="118" rx="14" fill="#fffef8" stroke="#24543f" stroke-width="2"/>
+      <g transform="translate(51 12) scale(3)" fill="#173d32" shape-rendering="crispEdges">
+        <path d="M0 3H12V1H13V2H14V3H15V4H16V5H15V6H14V7H13V8H12V5H0Z"/>
+    <path fill="#dd7341" d="M16 10H4V8H3V9H2V10H1V11H0V12H1V13H2V14H3V15H4V12H16Z"/>
+      </g>
+      <text x="75" y="82" fill="#173d32" font-size="21">Nginx</text>
+      <text x="75" y="104" fill="#173d32" font-size="16" font-family="Consolas, monospace" font-weight="500">:443</text>
+    </g>
+    <g transform="translate(512 115)">
+      <rect width="185" height="118" rx="14" y="4" fill="#254c3b" opacity=".17"/>
+      <rect width="185" height="118" rx="14" fill="#173d32" stroke="#24543f" stroke-width="2"/>
+      <g transform="translate(68 12) scale(3)" fill="#173d32" shape-rendering="crispEdges">
+        <path fill="#fff6db" fill-rule="evenodd" d="M5 0H11V1H13V2H14V3H15V5H16V10H15V12H14V13H12V14H6V15H4V16H1V14H2V12H1V10H0V5H1V3H2V2H3V1H5ZM3 4V6H7V12L9 11V6H13V4Z"/>
+      </g>
+      <text x="92" y="82" fill="#fff9e8" font-size="21">strfry</text>
+      <text x="92" y="104" fill="#fff9e8" font-size="16" font-family="Consolas, monospace" font-weight="500">127.0.0.1:7777</text>
+    </g>
+    <g transform="translate(770 31)">
+      <rect width="162" height="118" rx="14" y="4" fill="#254c3b" opacity=".17"/>
+      <rect width="162" height="118" rx="14" fill="#fffef8" stroke="#24543f" stroke-width="2"/>
+      <g transform="translate(57 12) scale(3)" fill="#173d32" shape-rendering="crispEdges">
+        <path d="M7 0H9V1H12V2H15V9H14V11H13V12H12V13H11V14H10V15H9V16H7V15H6V14H5V13H4V12H3V11H2V9H1V2H4V1H7Z"/>
+    <path fill="#bce6ce" d="M7 2H9V3H12V4H13V9H12V10H11V11H10V12H9V13H7V12H6V11H5V10H4V9H3V4H4V3H7Z"/>
+    <path d="M5 7H6V8H7V9H8V8H9V7H10V6H11V5H12V7H11V8H10V9H9V10H8V11H7V10H6V9H5Z"/>
+      </g>
+      <text x="81" y="82" fill="#173d32" font-size="21">Go</text>
+      <text x="81" y="104" fill="#173d32" font-size="16" font-family="Consolas, monospace" font-weight="500">comment-policy</text>
+    </g>
+    <g transform="translate(770 205)">
+      <rect width="162" height="106" rx="14" y="4" fill="#254c3b" opacity=".17"/>
+      <rect width="162" height="106" rx="14" fill="#fffef8" stroke="#24543f" stroke-width="2"/>
+      <g transform="translate(57 16) scale(3)" fill="#173d32" shape-rendering="crispEdges">
+        <path d="M4 1H12V2H14V3H15V13H14V14H12V15H4V14H2V13H1V3H2V2H4Z"/>
+    <path fill="#ffd79a" d="M4 2H12V3H14V4H12V5H4V4H2V3H4Z"/>
+    <path fill="#93d3b5" d="M2 6H4V7H12V6H14V8H12V9H4V8H2ZM2 10H4V11H12V10H14V12H12V13H4V12H2Z"/>
+      </g>
+      <text x="81" y="88" fill="#173d32" font-size="21">LMDB</text>
+    </g>
+  </g>
+</svg>
