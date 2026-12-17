@@ -1,40 +1,47 @@
-# <img src="site/assets/icon.svg" width="32" height="32" alt=""> KinTalk（邻语）· Nostr 评论服务
+<p align="center">
+  <a href="README.md">English</a> · <strong>简体中文</strong>
+</p>
 
-[English](README.md) | **简体中文**
+<p align="center">
+  <img src="site/assets/landscape.svg" width="214" alt="">
+</p>
 
-KinTalk 是 [EachRoot（森邻）](https://github.com/eachroot) 的开源 Nostr 评论中继，为 [KinTalk-kit 网页组件](https://github.com/eachroot/kintalk-kit) 和其他兼容客户端提供服务。中继基于 [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) 与自定义 Go 写入策略构建。读者通过浏览器直接连接中继，使用 WSS 读取评论、留言和回复。文章仍由原站点托管，站长电脑关机后，读者也能继续参与讨论。
+<h1 align="center"><img src="site/assets/icon.svg" width="30" alt=""> KinTalk 邻语</h1>
 
-```text
-已发布文章页 ── WSS ──┐
-                      Nginx :443 ── 127.0.0.1:7777 ── strfry ── LMDB 数据卷
-KinPage 同步 ── WSS ──┘                                  └── Go 写入策略 (/app/comment-policy)
-```
+<p align="center">
+  <strong>给静态网站加上评论。</strong><br>
+  邻语是一个 Nostr 中继，负责保存和推送带签名的留言与回复。<br>
+  文章仍在你的网站上。即使你的电脑关机，读者也能继续讨论。
+</p>
+
+<p align="center">
+  <a href="https://kintalk.eachroot.org/zh/#demo">在线演示</a> ·
+  <a href="#静态网站接入">给网站加评论</a> ·
+  <a href="#自建中继">自建中继</a>
+</p>
 
 ## 静态网站接入
 
-访客无需账号或扩展即可公开留言和回复。浏览器会在首次发言时为本站保存身份，清除站点数据后会失去该身份。读者也可主动选择已有的 Nostr 签名器。[访客身份与隐私](https://docs.eachroot.org/zh/kintalk/threads.html)
+[KinTalk-kit 网页组件](https://github.com/eachroot/kintalk-kit/blob/main/README.zh-CN.md) 在文章下方显示讨论，默认连接 [EachRoot（森邻）](https://github.com/eachroot) 的公共中继 `wss://kintalk.eachroot.com/`。站主无需部署服务器。
 
-将下面这行代码放在 HTTPS 文章模板正文之后。可查看[在线示例](https://kintalk.eachroot.org/zh/#demo)和[独立组件源码](https://github.com/eachroot/kintalk-kit)。
+- **用 KinPage（邻页）发布**　[启用「Nostr 评论」插件和站点评论](https://docs.eachroot.org/zh/kintalk/kinpage.html)，然后重新发布。邻页会把组件随站点一起发布，请跳过下面的脚本，避免重复加载。
+- **自己维护网页模板**　把下面这行代码放在 HTTPS 文章模板的正文之后，每页只插入一次。[查看嵌入指南](https://docs.eachroot.org/zh/kintalk/embed.html)
 
 ```html
 <script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer></script>
 ```
 
-KinTalk-kit 默认连接 `wss://kintalk.eachroot.com/`，可用 `data-relay` 指定其他中继。KinPage 启用插件和站点评论后，文章页从本站加载随站点发布的脚本。无需依赖公共 CDN，也无需再插入上面的代码。
+用新窗口打开已发布的文章，正文下方应当**只有一个讨论区**。读者无需账号或扩展即可用访客身份留言，也可以选择 Nostr 签名器。留言和回复公开可见。清除站点数据会丢失本机的访客身份，已经公开的留言仍可能保留。[访客身份与隐私](https://docs.eachroot.org/zh/kintalk/threads.html)
 
-[KinTalk 部署说明](docs/zh-CN/deployment.md#kintalk-域名规划)介绍接入指南、托管脚本、NIP-11 与评论中继。
+<a name="快速开始"></a>
 
-## 核心特性
+## 自建中继
 
-- **轻量独立**：运行服务无需 Node.js、桌面程序、IPFS、Cloudflare 账号或读者私钥。
-- **容器安全加固**：[compose.yaml](compose.yaml) 以非 root 用户运行、只读根文件系统、丢弃全部 Capabilities，且仅向宿主回环地址 `127.0.0.1` 映射端口；[Dockerfile](Dockerfile) 固定基础镜像摘要与上游 `strfry` 提交。
-- **严格写入控制**：[policy/main.go](policy/main.go) 通过 `strfry` 的 `writePolicy` 校验已验签事件，强制执行文章白名单、NIP-22 标签结构、父评论核验与进程内限流。
+如果想自己保存讨论、决定哪些文章可以接收留言，可以运行自己的邻语中继。即使脚本从公共 CDN 加载，组件也能连接到你的中继。
 
-## 快速开始
+### 1. 启动本地中继
 
-> 面向安装了 [Docker Engine 与 Compose v2](https://docs.docker.com/engine/install/ubuntu/) 的 Linux 主机。构建镜像需能访问 GitHub、Docker Hub 与 Alpine 软件源；仅验收脚本需要 Node.js 22.4+ 与 npm。
-
-### 1. 初始化登记表并启动服务
+在装有 [Docker Engine 和 Compose v2](https://docs.docker.com/engine/install/ubuntu/) 的 Linux 主机上，进入仓库根目录运行以下命令。构建镜像时需要访问 GitHub、Docker Hub 和 Alpine 软件源。
 
 ```bash
 test -e config/topics.txt || cp config/topics.example.txt config/topics.txt
@@ -43,11 +50,11 @@ docker compose up -d --build --wait
 curl -fsS -H 'Accept: application/nostr+json' http://127.0.0.1:7777/
 ```
 
-检查 NIP-11 响应中的默认名称 `KinTalk`，并确认 `supported_nips` 包含数字 `11`。容器根据 `supported_nips` 检查服务状态，自托管时可自定义中继名称。公网启用前，请按 [文章登记表与配置说明](docs/zh-CN/configuration.md) 编辑 `config/topics.txt`。
+查看 NIP-11 响应，确认 `supported_nips` 包含数字 `11`。默认名称是 `KinTalk`。健康检查依据的是 `supported_nips`，可以自定义中继名称。
 
-### 2. 本机验收
+### 2. 验证测试文章的留言和回复
 
-使用 [tools/probe.mjs](tools/probe.mjs) 在专用测试文章上验证写入、实时推送、重启持久化与签名复验：
+[验收脚本](tools/probe.mjs) 需要 Node.js 22.4+ 和 npm。只在自己管理的测试中继上运行。下面的文章标识与[示例登记表](config/topics.example.txt)一致。如果已有登记表，请换成其中允许的专用测试文章标识。若唯一的规则是 `site *`，请将 `write` 改为 `write-open`。每次运行都要使用新的记录文件名。
 
 ```bash
 npm ci && npm test
@@ -57,15 +64,30 @@ docker compose restart relay && docker compose up -d --wait
 node tools/probe.mjs read ws://127.0.0.1:7777/ evidence.json
 ```
 
-## 文档导航
+写入测试会检查实时推送和写入策略。重启中继后，读取测试应能找回原留言和回复，并验证两者的签名。
+
+### 3. 连接网站
+
+1. 按[文章登记表与配置说明](docs/zh-CN/configuration.md)替换 `config/topics.txt` 里的示例，登记自己的文章或站点，并按文档检查规则是否生效。
+2. [配置 HTTPS 和 WebSocket](docs/zh-CN/deployment.md)，验证公网入口。[域名规划](docs/zh-CN/deployment.md#kintalk-域名规划)列出了官网、托管脚本、NIP-11 查询和中继分别使用的地址。
+3. 把组件的 `data-relay` 或邻页站点设置中的中继地址改为自己的 `wss://` 地址。迁移时保留原文章标识。更换中继不会自动复制历史留言。[迁移与回滚](docs/zh-CN/kinpage-migration.md)
+
+## 中继如何工作
+
+读者的浏览器和邻页通过 WSS 连接 [Nginx](deploy/nginx.conf)，由它转发到 `127.0.0.1:7777` 上的 [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402)。中继将事件保存在 LMDB 数据卷中。运行中继无需邻页、IPFS、Node.js 或 Cloudflare 账号。读者在本地签名，私钥由自己保管。
+
+- **写入策略**　strfry 完成验签后，调用 `/app/comment-policy` 执行 [Go 写入策略](policy/main.go)，检查文章登记规则、NIP-22 标签和父评论，并在内存中执行限流。
+- **容器配置**　[Compose](compose.yaml) 仅向宿主机回环地址映射端口，以非 root 用户运行中继，根文件系统只读，移除全部 Linux capabilities。[Dockerfile](Dockerfile) 固定基础镜像摘要与 strfry 提交。
+
+## 运维指南
 
 | 文档 | 内容 |
 | --- | --- |
-| [文章登记表与配置说明](docs/zh-CN/configuration.md) | `topic` / `site` / `site *` 规则、255 字节索引限制、热更新校验与环境变量 |
-| [公网部署与 Nginx WSS](docs/zh-CN/deployment.md) | DNS 与防火墙、Certbot TLS 证书、[deploy/nginx.conf](deploy/nginx.conf) 反代与公网探测 |
-| [接入 KinPage 与数据迁移](docs/zh-CN/kinpage-migration.md) | KinPage 插件配置、从 [trial/](trial/README.md) 试点归档迁入（`replay`）及切换回滚 |
-| [运维：备份、恢复与升级](docs/zh-CN/operations.md) | `strfry export` 备份、独立卷 `import` 恢复演练、升级注意事项与监控指标 |
-| [协议边界与安全限制](docs/zh-CN/protocol.md) | NIP-22 `kind:1111` 校验规则、UTC 分钟限流参数与当前版本未开放能力 |
+| [文章登记表与配置](docs/zh-CN/configuration.md) | `topic`、`site` 和 `site *` 规则、文章标识 255 字节上限、重载检查与环境变量 |
+| [公网部署](docs/zh-CN/deployment.md) | DNS、防火墙、Certbot、Nginx 和 WSS 验收 |
+| [接入邻页与迁移](docs/zh-CN/kinpage-migration.md) | 插件设置、重放[试点归档](trial/README.md)、切换与回滚 |
+| [备份与升级](docs/zh-CN/operations.md) | `strfry export` 备份、隔离环境中的 `import` 恢复演练、升级与监控 |
+| [协议与限制](docs/zh-CN/protocol.md) | 支持的 NIP-22 `kind:1111` 事件、按 UTC 自然分钟限流、尚未支持的功能 |
 
 ## 本地开发与测试
 
@@ -77,5 +99,5 @@ npm ci && npm test
 
 ## 许可证与致谢
 
-- 上游中继 [strfry](https://github.com/hoytech/strfry) 采用 [GPL-3.0](https://github.com/hoytech/strfry/blob/master/LICENSE) 许可证。
-- [trial/](trial/README.md) 保留的原 Cloudflare Worker 单篇试点遵循其 [MIT 许可证](trial/LICENSE)。
+- 上游中继 [strfry](https://github.com/hoytech/strfry) 使用 [GPL-3.0](https://github.com/hoytech/strfry/blob/master/LICENSE) 许可证。
+- [原 Cloudflare Worker 试点](trial/README.md)沿用其 [MIT 许可证](trial/LICENSE)。

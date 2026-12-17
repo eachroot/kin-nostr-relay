@@ -1,40 +1,47 @@
-# <img src="site/assets/icon.svg" width="32" height="32" alt=""> KinTalk
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-**English** | [简体中文](README.zh-CN.md)
+<p align="center">
+  <img src="site/assets/landscape.svg" width="214" alt="">
+</p>
 
-KinTalk is the open-source Nostr comment relay in [EachRoot](https://github.com/eachroot). It serves [KinTalk-kit](https://github.com/eachroot/kintalk-kit) and other compatible clients on static websites. It runs on [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) and a custom Go write policy. Readers connect directly to the relay over WSS to read comments and post replies. Articles stay on the original site, and discussions remain available when the author's computer is offline.
+<h1 align="center"><img src="site/assets/icon.svg" width="30" alt=""> KinTalk</h1>
 
-```text
-Published Articles ── WSS ──┐
-                            Nginx :443 ── 127.0.0.1:7777 ── strfry ── LMDB Volume
-KinPage Sync       ── WSS ──┘                                  └── Go Write Policy (/app/comment-policy)
-```
+<p align="center">
+  <strong>Comments for static sites.</strong><br>
+  KinTalk is the Nostr relay that stores signed comments and delivers replies.<br>
+  Your articles stay on your site. Readers can keep talking when your computer is off.
+</p>
+
+<p align="center">
+  <a href="https://kintalk.eachroot.org/#demo">Live demo</a> ·
+  <a href="#add-comments-to-a-static-site">Add comments</a> ·
+  <a href="#self-host-the-relay">Self-host the relay</a>
+</p>
 
 ## Add comments to a static site
 
-Readers can post public comments and replies as guests without an account or extension. A guest identity is stored in that browser for the current site. Clearing site data loses the identity. Readers can also select an existing Nostr signer. [Guest identity and privacy](https://docs.eachroot.org/kintalk/threads.html)
+[KinTalk-kit](https://github.com/eachroot/kintalk-kit) displays the discussion on your page. It connects to the [EachRoot](https://github.com/eachroot) relay at `wss://kintalk.eachroot.com/` by default. You can use it without running a server.
 
-Place this line after the article in your HTTPS page template. [Try KinTalk](https://kintalk.eachroot.org/#demo) or [build it from source](https://github.com/eachroot/kintalk-kit).
+- **Publishing with KinPage?** [Enable the Nostr Comments plugin and site comments](https://docs.eachroot.org/kintalk/kinpage.html), then republish. KinPage includes the widget with your site. Skip the script below so the widget loads only once.
+- **Editing your own templates?** Add this line once, just after the article in your HTTPS template. [See the embed guide](https://docs.eachroot.org/kintalk/embed.html).
 
 ```html
 <script src="https://cdn.eachroot.com/kintalk/v1/comments.js" defer></script>
 ```
 
-KinTalk-kit connects to `wss://kintalk.eachroot.com/` by default. Set `data-relay` for a different relay. When the plugin and site comments are enabled, KinPage publishes the script with the site. Those pages load it locally without a CDN or an extra script tag.
+Open a published article in a new window. You should see **one discussion below the article**. Readers can post as guests without an account or extension, or choose a Nostr signer. Comments and replies are public. Clearing site data removes the local guest identity, but public copies can remain. [Guest identity and privacy](https://docs.eachroot.org/kintalk/threads.html)
 
-[KinTalk deployment](docs/deployment.md#kintalk-domain-plan) covers the guide, versioned script, NIP-11 and the WebSocket relay.
+<a name="quick-start"></a>
 
-## Key Features
+## Self-host the relay
 
-- **Lightweight & Standalone**: Requires no Node.js, desktop apps, IPFS, Cloudflare accounts, or reader private keys at runtime.
-- **Hardened Container**: [compose.yaml](compose.yaml) runs as a non-root user with a read-only root filesystem, all Linux capabilities dropped, and ports bound strictly to `127.0.0.1`. [Dockerfile](Dockerfile) pins base image digests and the upstream `strfry` commit.
-- **Strict Write Policy**: [policy/main.go](policy/main.go) validates pre-verified events via `strfry`'s `writePolicy`, enforcing article allowlists, NIP-22 tag structure, parent comment checks, and in-memory rate limits.
+Run KinTalk if you want to store the discussion yourself and decide which articles can receive comments. The widget can use your relay even if you load the script from the public CDN.
 
-## Quick Start
+### 1. Start a local relay
 
-> Targets a Linux host with [Docker Engine and Compose v2](https://docs.docker.com/engine/install/ubuntu/). Building requires access to GitHub, Docker Hub, and Alpine package repositories; Node.js 22.4+ and npm are only needed to run verification probes.
-
-### 1. Initialize the Registry & Start
+On a Linux host with [Docker Engine and Compose v2](https://docs.docker.com/engine/install/ubuntu/), run these commands from the repository root. The build needs access to GitHub, Docker Hub and Alpine package repositories.
 
 ```bash
 test -e config/topics.txt || cp config/topics.example.txt config/topics.txt
@@ -43,11 +50,11 @@ docker compose up -d --build --wait
 curl -fsS -H 'Accept: application/nostr+json' http://127.0.0.1:7777/
 ```
 
-In the NIP-11 response, look for the default name `KinTalk` and the number `11` in `supported_nips`. The health check uses `supported_nips` so you can customize the relay name. Before public exposure, edit `config/topics.txt` according to [Configuration & Topic Registry](docs/configuration.md).
+The NIP-11 response should include `11` in `supported_nips`. The default name is `KinTalk`. The health check uses `supported_nips`, so you can change the name.
 
-### 2. Local Verification
+### 2. Verify a test discussion
 
-Use [tools/probe.mjs](tools/probe.mjs) against a dedicated test article to verify writes, real-time push, restart persistence, and signature checks:
+Use Node.js 22.4+ and npm for the [verification probe](tools/probe.mjs). Run it only against your own test relay. The topic below matches [the example registry](config/topics.example.txt). For an existing registry, use a dedicated test topic it accepts. If your only rule is `site *`, use `write-open` in place of `write`. Choose a fresh filename for each run.
 
 ```bash
 npm ci && npm test
@@ -57,17 +64,32 @@ docker compose restart relay && docker compose up -d --wait
 node tools/probe.mjs read ws://127.0.0.1:7777/ evidence.json
 ```
 
-## Documentation
+The write probe checks live delivery and policy enforcement. After the restart, the read probe should find the same comment and reply and verify both signatures.
 
-| Document | Description |
+### 3. Connect your site
+
+1. Replace the sample entry in `config/topics.txt` with the [article or site rules](docs/configuration.md) for your deployment. Follow the reload checks there.
+2. [Configure HTTPS and WebSockets](docs/deployment.md) and verify the public endpoint. The [domain plan](docs/deployment.md#kintalk-domain-plan) separates the website, versioned script, NIP-11 endpoint and relay.
+3. Set the widget’s `data-relay` or the KinPage site relay to your `wss://` URL. Keep the original article IDs when moving a site. Changing relays does not copy old messages. [Migration and rollback](docs/kinpage-migration.md)
+
+## How the relay works
+
+Readers and KinPage connect over WSS. [Nginx](deploy/nginx.conf) forwards requests to [strfry](https://github.com/hoytech/strfry/tree/e96f967323b5a8ce375e0f3417d17722d8e15402) on `127.0.0.1:7777`. The relay stores events in an LMDB volume. It runs independently of KinPage, IPFS, Node.js and Cloudflare. Readers sign locally and keep their private keys.
+
+- **Write policy.** After strfry verifies a signature, the [Go policy](policy/main.go) at `/app/comment-policy` checks the article registry, NIP-22 tags, parent comments and in-memory rate limits.
+- **Container.** [Compose](compose.yaml) binds only to loopback, runs the relay as a non-root user with a read-only root filesystem and drops all Linux capabilities. The [Dockerfile](Dockerfile) pins the base image digests and strfry commit.
+
+## Operator guides
+
+| Guide | What it covers |
 | --- | --- |
-| [Configuration & Topic Registry](docs/configuration.md) | `topic` / `site` / `site *` rules, 255-byte index limit, reload checks, and env vars |
-| [Public Deployment & Nginx WSS](docs/deployment.md) | DNS & firewall, Certbot TLS certificates, [deploy/nginx.conf](deploy/nginx.conf), and public probing |
-| [KinPage Integration & Migration](docs/kinpage-migration.md) | KinPage plugin setup, replaying archived [trial/](trial/README.md) comments, and cutover/rollback |
-| [Operations: Backup, Restore & Upgrade](docs/operations.md) | `strfry export` backups, isolated `import` restore drills, upgrades, and monitoring |
-| [Protocol Scope & Limitations](docs/protocol.md) | NIP-22 `kind:1111` validation rules, UTC-minute rate limits, and unsupported features |
+| [Configuration](docs/configuration.md) | `topic`, `site` and `site *` rules, the 255-byte topic limit, reload checks and environment variables |
+| [Public deployment](docs/deployment.md) | DNS, firewall, Certbot, Nginx and WSS probes |
+| [KinPage and migration](docs/kinpage-migration.md) | Plugin setup, replaying [trial archives](trial/README.md), cutover and rollback |
+| [Backup and upgrades](docs/operations.md) | `strfry export`, isolated `import` drills, upgrades and monitoring |
+| [Protocol and limits](docs/protocol.md) | Supported NIP-22 `kind:1111` events, UTC-minute limits and unsupported features |
 
-## Development & Testing
+## Development and tests
 
 ```bash
 go test ./...
@@ -75,7 +97,7 @@ go vet ./...
 npm ci && npm test
 ```
 
-## License & Acknowledgments
+## Licenses and acknowledgments
 
-- Upstream relay [strfry](https://github.com/hoytech/strfry) is licensed under [GPL-3.0](https://github.com/hoytech/strfry/blob/master/LICENSE).
-- The legacy Cloudflare Worker trial in [trial/](trial/README.md) retains its original [MIT License](trial/LICENSE).
+- The upstream [strfry](https://github.com/hoytech/strfry) relay uses [GPL-3.0](https://github.com/hoytech/strfry/blob/master/LICENSE).
+- The original [Cloudflare Worker trial](trial/README.md) retains its [MIT license](trial/LICENSE).
